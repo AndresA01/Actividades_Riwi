@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 4 del taller de JavaScript: cambiar el color de una tarjeta con un select.">
+  <title>Cambiador de color | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 04 · Evento change</p>
+      <h1>Cambiador de color</h1>
+      <p class="intro">Elige un color para actualizar el fondo de la tarjeta. El título y el texto permanecen iguales.</p>
+    </header>
+    <section class="panel" aria-labelledby="color-title">
+      <h2 id="color-title">Personaliza la tarjeta</h2>
+      <label for="color-select">Color de fondo</label>
+      <select id="color-select" name="color">
+        <option value="azul">Azul</option>
+        <option value="verde">Verde</option>
+        <option value="amarillo">Amarillo</option>
+        <option value="rosa">Rosa</option>
+      </select>
+      <article id="color-card" class="color-card" data-color="azul" aria-live="polite">
+        <span class="card-label">NOTA DE CLASE</span>
+        <h3>Un cambio a la vez</h3>
+        <p>El evento <code>change</code> permite reaccionar cuando eliges una opción diferente.</p>
+      </article>
+      <p id="color-feedback" class="hint" role="status" aria-live="polite">Color actual: azul.</p>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-03/index.html">← Anterior</a><span>4 de 15</span><a href="../ejercicio-05/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
