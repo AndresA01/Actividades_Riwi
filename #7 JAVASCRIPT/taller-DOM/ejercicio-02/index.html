@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 2 del taller de JavaScript: contador de clics con botones.">
+  <title>Contador de clics | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 02 · Evento click</p>
+      <h1>Contador de clics</h1>
+      <p class="intro">Cada clic suma uno. Cuando el contador llegue a 10, el número cambiará a verde. Puedes reiniciarlo cuando quieras.</p>
+    </header>
+    <section class="panel counter-panel" aria-labelledby="counter-title">
+      <h2 id="counter-title">Tu actividad</h2>
+      <div id="counter" class="counter" role="status" aria-live="polite" aria-atomic="true">0</div>
+      <p id="milestone-message" class="milestone-message">Haz clic para empezar.</p>
+      <div class="progress-track" role="progressbar" aria-label="Progreso hasta 10 clics" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <span id="progress-fill" class="progress-fill"></span>
+      </div>
+      <div class="actions">
+        <button id="increment-button" class="button" type="button">Sumar clic</button>
+        <button id="reset-button" class="button button-secondary" type="button">Reiniciar</button>
+      </div>
+      <p class="hint">El progreso se completa en 10 clics; puedes seguir contando después.</p>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-01/index.html">← Anterior</a><span>2 de 15</span><a href="../ejercicio-03/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
