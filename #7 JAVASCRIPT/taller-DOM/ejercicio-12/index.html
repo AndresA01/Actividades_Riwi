@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 12 del taller de JavaScript: generar una tabla de multiplicar con DOM.">
+  <title>Tabla de multiplicar | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 12 · Eventos y creación de elementos</p>
+      <h1>Tabla de multiplicar</h1>
+      <p class="intro">Escribe un número para generar su tabla del 1 al 10. Si generas otra tabla, la anterior se reemplaza.</p>
+    </header>
+    <section class="panel" aria-labelledby="table-title">
+      <h2 id="table-title">Genera una tabla</h2>
+      <form id="table-form" class="form-row" novalidate>
+        <div class="input-column">
+          <label class="sr-only" for="number-input">Número para multiplicar</label>
+          <input id="number-input" type="number" step="any" placeholder="Escribe un número" aria-describedby="form-feedback" required>
+        </div>
+        <button class="button" type="submit">Generar tabla</button>
+      </form>
+      <p id="form-feedback" class="feedback" role="status" aria-live="polite">La tabla aparecerá aquí.</p>
+      <div class="table-wrap">
+        <table id="multiplication-table" hidden>
+          <caption id="table-caption"></caption>
+          <thead><tr><th scope="col">Operación</th><th scope="col">Resultado</th></tr></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-11/index.html">← Anterior</a><span>12 de 15</span><a href="../ejercicio-13/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
