@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 11 del taller de JavaScript: formulario de registro con validación.">
+  <title>Registro con validación | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 11 · Evento submit</p>
+      <h1>Formulario de registro</h1>
+      <p class="intro">Completa los datos y regístrate. Si algo falta o no cumple las reglas, el error aparecerá junto al campo correspondiente.</p>
+    </header>
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Datos personales</h2>
+      <form id="registration-form" novalidate>
+        <div class="field">
+          <label for="name-input">Nombre</label>
+          <input id="name-input" name="nombre" type="text" autocomplete="name" maxlength="80" aria-describedby="name-error" required>
+          <p id="name-error" class="field-error"></p>
+        </div>
+        <div class="field">
+          <label for="email-input">Correo electrónico</label>
+          <input id="email-input" name="correo" type="email" autocomplete="email" maxlength="120" placeholder="nombre@ejemplo.com" aria-describedby="email-error" required>
+          <p id="email-error" class="field-error"></p>
+        </div>
+        <div class="field">
+          <label for="age-input">Edad</label>
+          <input id="age-input" name="edad" type="number" inputmode="numeric" min="0" max="120" step="1" placeholder="18" aria-describedby="age-error" required>
+          <p id="age-error" class="field-error"></p>
+        </div>
+        <button class="button" type="submit">Registrarme</button>
+      </form>
+      <p id="form-feedback" class="feedback" role="status" aria-live="polite">Tus datos se validan en esta página y no se envían a un servidor.</p>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-10/index.html">← Anterior</a><span>11 de 15</span><a href="../ejercicio-12/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
