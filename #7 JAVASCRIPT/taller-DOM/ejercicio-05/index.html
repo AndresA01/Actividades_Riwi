@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 5 del taller de JavaScript: detectar Enter con keydown.">
+  <title>Mensaje al presionar Enter | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 05 · Evento keydown</p>
+      <h1>Mensaje al presionar Enter</h1>
+      <p class="intro">Escribe una tarea y pulsa Enter. Solo esa tecla agrega la tarea; después, el campo queda listo para la siguiente.</p>
+    </header>
+    <section class="panel" aria-labelledby="task-title">
+      <h2 id="task-title">Nueva tarea</h2>
+      <label class="sr-only" for="task-input">Escribe una tarea</label>
+      <div class="input-wrap">
+        <input id="task-input" type="text" maxlength="120" placeholder="Escribe una tarea" autocomplete="off" aria-describedby="task-hint task-feedback">
+        <span class="enter-key" aria-hidden="true">ENTER ↵</span>
+      </div>
+      <p id="task-hint" class="hint">Pulsa Enter para guardar lo que escribiste.</p>
+      <p id="task-feedback" class="feedback" role="status" aria-live="polite">Todavía no hay tareas. ¡Agrega la primera!</p>
+      <ol id="task-list" class="task-list" aria-label="Tareas agregadas"></ol>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-04/index.html">← Anterior</a><span>5 de 15</span><a href="../ejercicio-06/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
