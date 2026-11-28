@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 7 del taller de JavaScript: indicador de longitud de contraseña en vivo.">
+  <title>Verificador de contraseña | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 07 · Evento input</p>
+      <h1>Verificador de contraseña</h1>
+      <p class="intro">Escribe una contraseña de ejemplo para ver cómo cambia la pista según su longitud. El mensaje se actualiza mientras escribes.</p>
+    </header>
+    <section class="panel" aria-labelledby="password-title">
+      <h2 id="password-title">Longitud de la contraseña</h2>
+      <label for="password-input">Contraseña de ejemplo</label>
+      <input id="password-input" type="password" autocomplete="new-password" maxlength="64" placeholder="Escribe para empezar" aria-describedby="password-hint strength-message">
+      <p id="password-hint" class="hint">Esta práctica solo mide caracteres. No guarda ni envía el texto.</p>
+      <div class="strength-row">
+        <div class="strength-track" aria-hidden="true"><span id="strength-fill"></span></div>
+        <span id="character-count" class="count">0 caracteres</span>
+      </div>
+      <p id="strength-message" class="strength-message" data-level="empty" role="status" aria-live="polite">Escribe una contraseña para ver la pista.</p>
+      <ul class="rules" aria-label="Reglas de longitud">
+        <li>Menos de 6 caracteres: muy corta</li>
+        <li>De 6 a 9 caracteres: aceptable</li>
+        <li>10 o más caracteres: fuerte</li>
+      </ul>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-06/index.html">← Anterior</a><span>7 de 15</span><a href="../ejercicio-08/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
