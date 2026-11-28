@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 9 del taller de JavaScript: actualizar una tarjeta de perfil en vivo.">
+  <title>Tarjeta de perfil en vivo | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 09 · Eventos input</p>
+      <h1>Tarjeta de perfil en vivo</h1>
+      <p class="intro">Completa el formulario y mira cómo se actualiza cada dato del perfil sin enviar ni recargar la página.</p>
+    </header>
+    <div class="layout">
+      <section class="panel editor" aria-labelledby="profile-form-title">
+        <h2 id="profile-form-title">Edita tu perfil</h2>
+        <div class="field">
+          <label for="name-input">Nombre</label>
+          <input id="name-input" type="text" maxlength="60" placeholder="Tu nombre" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="profession-input">Profesión</label>
+          <input id="profession-input" type="text" maxlength="80" placeholder="Tu profesión" autocomplete="organization-title">
+        </div>
+        <div class="field">
+          <label for="photo-input">URL de la foto</label>
+          <input id="photo-input" type="url" inputmode="url" placeholder="https://ejemplo.com/foto.jpg" aria-describedby="photo-hint photo-feedback">
+          <p id="photo-hint" class="hint">Usa una dirección web que empiece con https:// o http://. Puedes dejarla vacía.</p>
+        </div>
+        <p id="photo-feedback" class="feedback" role="status" aria-live="polite">La tarjeta muestra datos de ejemplo.</p>
+      </section>
+      <section class="profile-card" aria-label="Vista previa del perfil">
+        <div class="cover" aria-hidden="true"><span>PERFIL</span></div>
+        <img id="profile-photo" class="profile-photo" src="assets/retrato-demo.svg" alt="Foto de Tu nombre">
+        <div class="profile-info">
+          <p class="card-label">PRESENTACIÓN</p>
+          <h2 id="profile-name">Tu nombre</h2>
+          <p id="profile-profession">Tu profesión</p>
+          <div class="profile-divider"></div>
+          <p class="profile-caption">Vista previa actualizada al escribir</p>
+        </div>
+      </section>
+    </div>
+    <footer class="page-footer"><a href="../ejercicio-08/index.html">← Anterior</a><span>9 de 15</span><a href="../ejercicio-10/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>

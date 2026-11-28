@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Retrato de ejemplo">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e7d5f0"/><stop offset="1" stop-color="#f8dfeb"/></linearGradient></defs>
+  <rect width="240" height="240" fill="url(#bg)"/><circle cx="120" cy="87" r="45" fill="#f3c7a8"/><path d="M72 85c0-39 22-60 51-60 34 0 54 27 50 68-13-12-27-24-52-26-14 14-29 20-49 18Z" fill="#44323d"/><path d="M39 240c8-55 36-82 81-82s73 27 81 82" fill="#76558d"/><path d="M97 122c7 9 15 13 23 13 10 0 18-4 24-13" fill="none" stroke="#a96d68" stroke-linecap="round" stroke-width="4"/><circle cx="103" cy="91" r="4" fill="#3c3032"/><circle cx="140" cy="91" r="4" fill="#3c3032"/>
+</svg>
