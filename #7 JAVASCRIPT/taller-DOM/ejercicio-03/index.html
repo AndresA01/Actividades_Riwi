@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 3 del taller de JavaScript: vista previa de texto en vivo.">
+  <title>Vista previa de texto | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 03 · Evento input</p>
+      <h1>Vista previa de texto</h1>
+      <p class="intro">Escribe una idea y observa cómo aparece abajo al instante. Si editas o borras una parte, la vista previa también se actualiza.</p>
+    </header>
+    <section class="panel" aria-labelledby="editor-title">
+      <div class="section-heading">
+        <h2 id="editor-title">Escribe tu mensaje</h2>
+        <span id="character-count" class="count">0 / 280</span>
+      </div>
+      <label class="sr-only" for="message-input">Texto para la vista previa</label>
+      <textarea id="message-input" maxlength="280" rows="5" placeholder="¿Qué te gustaría compartir?" aria-describedby="input-hint"></textarea>
+      <p id="input-hint" class="hint">La vista previa cambia con cada tecla. El límite es de 280 caracteres.</p>
+      <div class="preview-label"><span>Vista previa</span><span class="preview-dot" aria-hidden="true"></span></div>
+      <article class="preview-card" aria-label="Vista previa del mensaje">
+        <div class="avatar" aria-hidden="true">T</div>
+        <div class="preview-content">
+          <p class="preview-author">Tu publicación</p>
+          <p id="preview-text" class="preview-text" aria-live="polite" aria-atomic="true">Tu mensaje aparecerá aquí mientras escribes.</p>
+        </div>
+      </article>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-02/index.html">← Anterior</a><span>3 de 15</span><a href="../ejercicio-04/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
