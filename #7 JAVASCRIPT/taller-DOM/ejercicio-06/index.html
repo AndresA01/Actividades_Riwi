@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 6 del taller de JavaScript: calcular el IMC a partir de peso y estatura.">
+  <title>Calculadora de IMC | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 06 · Eventos y números</p>
+      <h1>Calculadora de IMC</h1>
+      <p class="intro">Ingresa el peso y la estatura para aplicar la fórmula del índice de masa corporal.</p>
+    </header>
+    <section class="panel" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Datos para el cálculo</h2>
+      <form id="bmi-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="weight-input">Peso</label>
+            <div class="unit-input"><input id="weight-input" name="peso" type="number" inputmode="decimal" min="0.1" step="any" placeholder="70" aria-describedby="weight-error" required><span>kg</span></div>
+            <p id="weight-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="height-input">Estatura</label>
+            <div class="unit-input"><input id="height-input" name="estatura" type="number" inputmode="decimal" min="0.1" step="any" placeholder="1.75" aria-describedby="height-error" required><span>m</span></div>
+            <p id="height-error" class="field-error"></p>
+          </div>
+        </div>
+        <button class="button" type="submit">Calcular IMC</button>
+      </form>
+      <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true">
+        <span class="result-label">Resultado</span>
+        <p>Completa los dos datos para calcular tu IMC.</p>
+      </div>
+      <p class="note">La fórmula utilizada es peso ÷ (estatura × estatura).</p>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-05/index.html">← Anterior</a><span>6 de 15</span><a href="../ejercicio-07/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
