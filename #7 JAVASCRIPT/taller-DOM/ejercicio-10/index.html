@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 10 del taller de JavaScript: semáforo interactivo con botones.">
+  <title>Semáforo interactivo | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 10 · Eventos click y clases</p>
+      <h1>Semáforo interactivo</h1>
+      <p class="intro">Elige un color para encender una luz. Al activar una nueva, la anterior se apagará.</p>
+    </header>
+    <section class="panel" aria-labelledby="traffic-title">
+      <h2 id="traffic-title">Control del semáforo</h2>
+      <div class="traffic-layout">
+        <div class="traffic-light" aria-label="Semáforo">
+          <span id="light-red" class="light" data-color="red" aria-label="Luz roja apagada"></span>
+          <span id="light-yellow" class="light" data-color="yellow" aria-label="Luz amarilla apagada"></span>
+          <span id="light-green" class="light" data-color="green" aria-label="Luz verde apagada"></span>
+        </div>
+        <div class="controls">
+          <p class="controls-label">Selecciona una señal</p>
+          <div class="button-group" role="group" aria-label="Cambiar luz del semáforo">
+            <button class="button" type="button" data-signal="red" aria-pressed="false">Rojo</button>
+            <button class="button" type="button" data-signal="yellow" aria-pressed="false">Amarillo</button>
+            <button class="button" type="button" data-signal="green" aria-pressed="false">Verde</button>
+          </div>
+          <p id="traffic-message" class="traffic-message" role="status" aria-live="polite">Selecciona una luz para ver la señal.</p>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-09/index.html">← Anterior</a><span>10 de 15</span><a href="../ejercicio-11/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
