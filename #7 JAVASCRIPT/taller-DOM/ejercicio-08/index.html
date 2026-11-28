@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 8 del taller de JavaScript: agregar productos a una lista de compras.">
+  <title>Lista de compras | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 08 · Eventos submit y click</p>
+      <h1>Lista de compras</h1>
+      <p class="intro">Agrega productos a tu lista. Cada elemento se conserva y puedes quitarlo si cambias de idea.</p>
+    </header>
+    <section class="panel" aria-labelledby="shopping-title">
+      <div class="section-heading">
+        <h2 id="shopping-title">¿Qué necesitas?</h2>
+        <span id="item-count" class="count">0 productos</span>
+      </div>
+      <form id="shopping-form" class="form-row" novalidate>
+        <div class="input-column">
+          <label class="sr-only" for="product-input">Nombre del producto</label>
+          <input id="product-input" type="text" maxlength="80" placeholder="Por ejemplo, Pan" autocomplete="off" aria-describedby="form-feedback" required>
+        </div>
+        <button class="button" type="submit">Agregar</button>
+      </form>
+      <p id="form-feedback" class="feedback" role="status" aria-live="polite">Escribe un producto para comenzar.</p>
+      <p id="empty-state" class="empty-state">Tu lista está vacía por ahora.</p>
+      <ul id="shopping-list" class="shopping-list" aria-label="Productos de la lista de compras"></ul>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-07/index.html">← Anterior</a><span>8 de 15</span><a href="../ejercicio-09/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
