@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 14 del taller de JavaScript: calcular presupuesto y gastos.">
+  <title>Calculadora de presupuesto | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 14 · Formularios y estado</p>
+      <h1>Calculadora de presupuesto</h1>
+      <p class="intro">Define cuánto dinero tienes y agrega gastos. El resumen se actualizará con cada movimiento.</p>
+    </header>
+    <section class="panel setup-panel" aria-labelledby="budget-title">
+      <h2 id="budget-title">Presupuesto inicial</h2>
+      <form id="budget-form" class="form-row" novalidate>
+        <div class="input-column">
+          <label class="sr-only" for="budget-input">Presupuesto en pesos</label>
+          <span class="currency-prefix" aria-hidden="true">$</span>
+          <input id="budget-input" type="number" min="0.01" step="any" placeholder="¿Con cuánto cuentas?" aria-describedby="budget-feedback" required>
+        </div>
+        <button class="button" type="submit">Guardar presupuesto</button>
+      </form>
+      <p id="budget-feedback" class="feedback" role="status" aria-live="polite">Primero define un presupuesto mayor que cero.</p>
+    </section>
+    <section class="panel expenses-panel" aria-labelledby="expenses-title">
+      <h2 id="expenses-title">Registrar un gasto</h2>
+      <form id="expense-form" novalidate>
+        <fieldset id="expense-fields" disabled>
+          <legend class="sr-only">Datos del gasto</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="expense-name">Nombre del gasto</label>
+              <input id="expense-name" type="text" maxlength="70" placeholder="Por ejemplo, Transporte" aria-describedby="expense-name-error" required>
+              <p id="expense-name-error" class="field-error"></p>
+            </div>
+            <div class="field">
+              <label for="expense-amount">Valor</label>
+              <div class="currency-input"><span aria-hidden="true">$</span><input id="expense-amount" type="number" min="0.01" step="any" placeholder="5000" aria-describedby="expense-amount-error" required></div>
+              <p id="expense-amount-error" class="field-error"></p>
+            </div>
+          </div>
+          <button class="button" type="submit">Agregar gasto</button>
+        </fieldset>
+      </form>
+      <p id="expense-feedback" class="feedback" role="status" aria-live="polite">Los gastos se habilitan después de guardar el presupuesto.</p>
+    </section>
+    <section class="summary-grid" aria-label="Resumen del presupuesto">
+      <article class="summary-card"><span>Presupuesto</span><strong id="budget-total">$0</strong></article>
+      <article class="summary-card"><span>Total gastado</span><strong id="spent-total">$0</strong></article>
+      <article class="summary-card balance-card"><span>Dinero restante</span><strong id="remaining-total">$0</strong></article>
+    </section>
+    <p id="budget-warning" class="budget-warning" role="status" aria-live="polite" hidden>Has superado tu presupuesto.</p>
+    <section class="panel list-panel" aria-labelledby="list-title">
+      <div class="section-heading"><h2 id="list-title">Gastos registrados</h2><span id="expense-count" class="count">0 gastos</span></div>
+      <p id="empty-state" class="empty-state">Aún no has agregado gastos.</p>
+      <ul id="expense-list" class="expense-list" aria-label="Lista de gastos"></ul>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-13/index.html">← Anterior</a><span>14 de 15</span><a href="../ejercicio-15/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
