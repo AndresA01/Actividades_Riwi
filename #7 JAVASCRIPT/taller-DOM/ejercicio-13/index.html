@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejercicio 13 del taller de JavaScript: galería de imágenes con miniaturas.">
+  <title>Galería de imágenes | Taller DOM</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="back-link" href="../index.html">← Ver todos los ejercicios</a>
+    <header class="page-heading">
+      <p class="eyebrow">Ejercicio 13 · Eventos click y clases</p>
+      <h1>Galería de imágenes</h1>
+      <p class="intro">Selecciona una miniatura para cambiar la imagen principal y su título. La opción activa queda marcada.</p>
+    </header>
+    <section class="panel" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Paisajes</h2>
+      <figure class="main-figure">
+        <img id="main-image" src="assets/montanas.svg" alt="Montañas al amanecer">
+        <figcaption id="image-title">Montañas al amanecer</figcaption>
+      </figure>
+      <div class="thumbnail-list" role="group" aria-label="Selecciona una imagen">
+        <button class="thumbnail is-active" type="button" data-image="assets/montanas.svg" data-title="Montañas al amanecer" aria-current="true">
+          <img src="assets/montanas.svg" alt=""><span>Montañas</span>
+        </button>
+        <button class="thumbnail" type="button" data-image="assets/playa.svg" data-title="Costa tranquila" aria-current="false">
+          <img src="assets/playa.svg" alt=""><span>Playa</span>
+        </button>
+        <button class="thumbnail" type="button" data-image="assets/bosque.svg" data-title="Bosque verde" aria-current="false">
+          <img src="assets/bosque.svg" alt=""><span>Bosque</span>
+        </button>
+      </div>
+      <p id="gallery-status" class="sr-only" role="status" aria-live="polite">Imagen seleccionada: Montañas al amanecer.</p>
+    </section>
+    <footer class="page-footer"><a href="../ejercicio-12/index.html">← Anterior</a><span>13 de 15</span><a href="../ejercicio-14/index.html">Siguiente ejercicio →</a></footer>
+  </main>
+</body>
+</html>
