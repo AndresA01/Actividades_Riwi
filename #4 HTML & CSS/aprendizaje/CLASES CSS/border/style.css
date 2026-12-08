@@ -1,0 +1,46 @@
+div {
+    background: red;
+    width: 150px;
+    margin: auto;
+    text-align: center;
+    border-width: 3px;
+    border-color: white;
+    border-style: solid;
+    border-radius: 10px;
+}
+
+/* las 3 propiedades de border se pueden resumir en una sola propiedad: border, de la siguiente manera:
+border: 3px solid black;
+donde los 3px representan el ancho del borde, "solid" el estilo y "black" el color */
+
+.border {
+    margin-top: 10px;
+    background: white;
+    border-top: 4px solid blue;
+    border-left: 5px dashed green;
+    border-right: 6px dotted yellow;
+    border-bottom: 7px double orange;
+    border-radius: 0px 10px 20px 30px; /* se puede definir un radio diferente para cada esquina, en el orden: superior izquierda, superior derecha, inferior derecha, inferior izquierda */
+}
+
+.border2 {
+    margin: 10px;
+    border: 0;
+    background: transparent;
+}
+
+input {
+    margin: 5px;
+    padding: 6px 9px;
+    border: none;
+    border-top: 1px solid greenyellow;
+    border-left: 1px solid greenyellow;
+    border-radius: 5px;
+    background: transparent;
+    color: greenyellow;
+
+}
+
+body {
+    background-color: black;
+}
