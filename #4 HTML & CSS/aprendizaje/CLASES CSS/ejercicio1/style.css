@@ -1,0 +1,33 @@
+.card {
+    background: coral;
+    text-align: center;
+    width: 300px;
+    margin: auto;
+    margin-top: 20px;
+}
+
+body {
+    background-color: black;
+    font-family: sans-serif;
+    color: white;
+}
+
+h1 {
+    padding-top: 10px;
+    font-size: 22px;
+    margin: 0;
+}
+
+h2 {
+    font-size: 13px;
+    font-weight: 100;
+    letter-spacing: 10px;
+}
+
+p {
+    font-size: 9px;
+    padding: 20px;
+    background: lightcoral;
+    text-align: justify;
+
+}
