@@ -1,0 +1,11 @@
+.box {
+    width: 100px;
+    height: 100px;
+    background: #0ff;
+    margin: 10px;
+}
+
+{
+    bakground: hsl(0, 100%, 50%);
+    background: rgb(255, 0, 0);
+}
