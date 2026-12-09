@@ -123,11 +123,102 @@ svg {
   z-index: 5;
 }
 
-/* Flexbox coloca la marca y los controles a lados opuestos. */
+/*coloca la marca y los controles a lados opuestos. */
 .site-header__inner {
   display: flex;
   min-height: 66px;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+/* Nombre de la marca en el encabezado. */
+.brand {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Referencia de posicionamiento para el panel desplegable móvil. */
+.mobile-menu {
+  position: relative;
+}
+
+/* summary abre y cierra details.*/
+.mobile-menu summary {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Panel del menú móvil colocado bajo el control Menú. */
+.mobile-menu nav {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: 13rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 15px 35px rgb(13 18 28 / 35%);
+}
+
+/* En celular los enlaces se apilan en una columna. */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+/* Estilo base de los enlaces de navegación. */
+.nav-list a {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  border-radius: 9px;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* Hover y foco muestran cuál enlace se está usando. */
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* El menú amplio no aparece en celular. */
+.desktop-nav {
+  display: none;
+}
+
+/* Hero: título, texto y formulario centrados. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 3.7rem 6.8rem;
+  text-align: center;
+}
+
+/* Líneas ornamentales sutiles.*/
+.hero__lines {
+  position: absolute;
+  z-index: -1;
+  inset: -6rem 42% 0 -14%;
+  background: repeating-linear-gradient(
+    58deg,
+    transparent 0 22px,
+    rgb(214 249 138 / 7%) 22px 23px
+  );
+  mask-image: linear-gradient(90deg, black, transparent 90%);
+  pointer-events: none;
 }
