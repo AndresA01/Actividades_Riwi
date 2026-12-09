@@ -99,3 +99,35 @@ svg {
   border: 0;
 }
 
+/* Enlace para saltar el encabezado; aparece al recibir foco. */
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.65rem 1rem;
+  transform: translateY(-160%);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Encabezado con marca y navegación. */
+.site-header {
+  position: relative;
+  z-index: 5;
+}
+
+/* Flexbox coloca la marca y los controles a lados opuestos. */
+.site-header__inner {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
