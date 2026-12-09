@@ -1,3 +1,7 @@
+/*
+  Tokens visibles del sistema de diseño.
+  El acento queda en #D6F98A porque ese es el valor mostrado en la tabla visible.
+*/
 :root {
   --color-bg: #0D121C;
   --color-surface: #1C2333;
@@ -14,37 +18,49 @@
   --content-width: 1120px;
 }
 
-/* Borde y padding para cada elemento.*/
+/* Incluye padding y bordes dentro del ancho declarado de cada elemento. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Suaviza los saltos entre anclas.*/
+/* Suaviza los saltos entre anclas internas y reserva espacio antes de cada sección. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 2rem;
 }
 
-/* Se hereda la fuente inter.*/
+/* Base visual: fondo, color de texto, tipografía y peso regular 400. */
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* Los controles heredan Inter para que no usen la fuente predeterminada del navegador. */
 button,
 input {
   font: inherit;
 }
 
-/* El mouse muestra si un boton es interactivo.*/
+/* El cursor indica que el botón es interactivo. */
 button {
   cursor: pointer;
 }
 
-/* Se cambia el color de los enlaces.*/
+/* Los enlaces conservan el color heredado; cada componente define su propio estilo. */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* Quita márgenes predeterminados. */
+/* Quita márgenes predeterminados que se definirán por componente. */
 ul,
 h1,
 h2,
@@ -55,38 +71,38 @@ blockquote {
   margin: 0;
 }
 
-/* Quita las viñetas a las listas.*/
+/* Quita las viñetas y la sangría; las listas reciben su propio diseño. */
 ul {
   padding: 0;
   list-style: none;
 }
 
-/* Se establece el tamaño de las imágenes y SVG para que no se desborden.*/
+/* Las imágenes y los SVG nunca se ensanchan más que su contenedor. */
 img,
 svg {
   display: block;
   max-width: 100%;
 }
 
-/* Contorno visible al navegar con tab.*/
+/* Contorno visible cuando se navega con Tab u otro método de teclado. */
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 
-/* Contraste del texto seleccionado.*/
+/* Contraste del texto que una persona selecciona con el cursor. */
 ::selection {
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-/* Centra el contenido, evita desbordes en monitores grandes.*/
+/* Centra el contenido y evita que crezca demasiado en monitores grandes. */
 .container {
   width: min(calc(100% - 2rem), var(--content-width));
   margin-inline: auto;
 }
 
-/* Oculta texto.*/
+/* Oculta texto visualmente, pero lo conserva para lectores de pantalla. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -123,7 +139,7 @@ svg {
   z-index: 5;
 }
 
-/*coloca la marca y los controles a lados opuestos. */
+/* Flexbox coloca la marca y los controles a lados opuestos. */
 .site-header__inner {
   display: flex;
   min-height: 66px;
@@ -144,7 +160,7 @@ svg {
   position: relative;
 }
 
-/* summary abre y cierra details.*/
+/* summary es el control nativo que abre y cierra details sin JavaScript. */
 .mobile-menu summary {
   padding: 0.4rem 0.65rem;
   border: 1px solid var(--color-border);
@@ -158,7 +174,7 @@ svg {
   display: none;
 }
 
-/* Panel del menú móvil colocado bajo el control Menú. */
+/* Panel del menú móvil, colocado bajo el control Menú. */
 .mobile-menu nav {
   position: absolute;
   top: calc(100% + 0.6rem);
@@ -171,7 +187,7 @@ svg {
   box-shadow: 0 15px 35px rgb(13 18 28 / 35%);
 }
 
-/* En celular los enlaces se apilan en una columna. */
+/* En móvil los enlaces se apilan en una columna. */
 .nav-list {
   display: flex;
   flex-direction: column;
@@ -195,7 +211,7 @@ svg {
   color: var(--color-text);
 }
 
-/* El menú amplio no aparece en celular. */
+/* El menú amplio no aparece en móvil. */
 .desktop-nav {
   display: none;
 }
@@ -209,7 +225,7 @@ svg {
   text-align: center;
 }
 
-/* Líneas ornamentales sutiles.*/
+/* Líneas ornamentales sutiles con el mismo acento del sistema de diseño. */
 .hero__lines {
   position: absolute;
   z-index: -1;
@@ -311,7 +327,6 @@ svg {
 .subscribe-form button:hover {
   filter: brightness(1.08);
 }
-
 
 /* Espaciado vertical base de las secciones. */
 .section {
@@ -806,78 +821,54 @@ svg {
   }
 }
 
-/* En escritorio se sustituye details por una barra de navegación horizontal. */
-@media (min-width: 760px) {
-  .site-header__inner {
-    min-height: 76px;
+/* Ajustes adicionales para teléfonos muy estrechos. */
+@media (max-width: 390px) {
+  .container {
+    width: min(calc(100% - 1.4rem), var(--content-width));
   }
 
-  .mobile-menu {
-    display: none;
+  .brand {
+    font-size: 0.85rem;
   }
 
-  .desktop-nav {
-    display: block;
+  .hero h1 {
+    font-size: 2rem;
   }
 
-  .nav-list {
-    display: flex;
-    flex-direction: row;
+  .testimonials-heading {
     align-items: center;
-    gap: 0.25rem;
   }
 
-  .nav-list a {
-    padding: 0.45rem 0.55rem;
-    color: var(--color-muted);
-    font-size: 0.65rem;
+  .testimonials-heading h2 {
+    font-size: 1.3rem;
   }
 
-  .nav-list a:hover,
-  .nav-list a:focus-visible {
-    color: var(--color-accent);
+  .testimonial-indicators a {
+    width: 1.2rem;
   }
 
-  .hero {
-    padding-block: 4rem 8rem;
+  .footer-content {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0.8rem;
   }
 
-  .section {
-    padding-block: 4.5rem;
+  .footer-nav {
+    justify-content: flex-start;
+  }
+}
+
+/* Respeta la preferencia del sistema para reducir animaciones y desplazamientos suaves. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .about-grid {
-    gap: 3rem;
-  }
-
-  .services-grid {
-    gap: 3.5rem;
-  }
-
-  .service-list {
-    gap: 0.85rem;
-  }
-
-  .help-grid {
-    gap: 3rem;
-  }
-
-  .testimonials-section {
-    padding-block: 3.5rem 2.7rem;
-  }
-
-  .testimonial-track {
-    grid-auto-columns: calc((100% - 1.4rem) / 3);
-    overflow-x: auto;
-  }
-
-  .testimonial-card {
-    min-height: 10.5rem;
-    padding: 1rem;
-  }
-
-  .footer-content > p,
-  .footer-nav a {
-    font-size: 0.58rem;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
