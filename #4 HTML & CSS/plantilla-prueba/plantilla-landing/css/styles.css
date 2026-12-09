@@ -1,0 +1,60 @@
+/*
+  Plantilla inicial de CSS.
+  Los tokens provienen del sistema de diseño visible de la prueba.
+  Completa las reglas de cada sección a medida que avances.
+*/
+:root {
+  --color-bg: #0D121C;
+  --color-surface: #1C2333;
+  --color-footer: #1E293B;
+  --color-accent: #D6F98A;
+  --color-text: #FFFFFF;
+  --color-muted: #8A93A6;
+  --color-on-accent: #0D121C;
+  --color-error: #FF6B6B;
+
+  --font-body: "Inter", sans-serif;
+  --radius-pill: 999px;
+  --radius-card: 24px;
+}
+
+/* Base: hace más predecible el cálculo de tamaños. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Base de la página: aplica fuente y colores globales del sistema. */
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Los campos y botones heredan la tipografía definida en body. */
+button,
+input {
+  font: inherit;
+}
+
+/* Evita que una imagen exceda el ancho de su contenedor. */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/*
+  Continúa aquí en este orden:
+  1. reglas generales (enlaces, listas, contenedor y foco);
+  2. encabezado y navegación;
+  3. hero;
+  4. Nosotros;
+  5. servicios;
+  6. preguntas y boletín;
+  7. testimonios;
+  8. pie de página;
+  9. ajustes responsivos con media queries.
+*/
