@@ -43,8 +43,41 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
+        <section class="hero" aria-label="hero-title">
+            <div class="hero_lines" aria-hidden="true">
+                <div class="container hero_content">
+                    <h1 id="hero-title">
+                        <span>Soluciones inteligentes para hacer crecer</span> tu negocio en línea.
+                    </h1>
+                    <p>
+                        Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.
+                    </p>
+                    <form class="subscribe-form" action="#faq" method="get" aria-label="Suscripción al boletín">
+                        <label class="sr-only" for="hero-email">Correo electrónico</label>
+                        <input id="hero-email" type="email" autocomplete="email" placeholder="example@gmail.com" required>
+                        <button type="submit">Suscribirse</button>
+                    </form>
+                </div>
+        </section>
 
+        <section class="section about-section" id="about" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <div class="about-copy">
+                    <p class="eyebrow">Nosotros</p>
+                    <h2 id="about-title">El mejor lugar para auditar tu software</h2>
+                    <p>Combinamos revisiones humanas y herramientas automáticas para encontrar errores, vulnerabilidades y deuda técnica. Te entregamos un reporte claro, con prioridades y pasos concretos para corregir.</p>
+                    <a class="text-link" href="#services">Conoce más<span aria-hidden="true">→</span></a>
+                </div>
+
+                <figure class="about-image">
+                    <img src="https://images.unsplash.com/photo-1719400471588-575b23e27bd7?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1200"
+                    alt="Persona programando frente a varias pantallas"
+                    loading="lazy"
+                    decoding="async">
+                </figure>
+            </div>
+        </section>
     </main>
 
     <footer>
