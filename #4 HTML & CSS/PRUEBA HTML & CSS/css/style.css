@@ -332,3 +332,349 @@ svg {
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+
+/* Estilo y jerarquía de títulos secundarios. */
+.about-copy h2,
+.services-copy h2,
+.newsletter h2,
+.testimonials-heading h2 {
+  margin-top: 0.45rem;
+  font-size: clamp(1.55rem, 3.8vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+/* Los párrafos descriptivos usan el tono muted. */
+.about-copy > p:not(.eyebrow),
+.services-copy > p:not(.eyebrow),
+.newsletter > p {
+  margin-top: 0.7rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+/* Enlace Conoce más, con forma de píldora. */
+.text-link {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Marco de la imagen de Nosotros con radio de tarjeta de 24 px. */
+.about-image {
+  overflow: hidden;
+  aspect-ratio: 1.22;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+/* La fotografía llena el marco conservando proporciones. */
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Ajusta el espacio antes de Cómo funciona. */
+.services-section {
+  padding-top: 2.5rem;
+}
+
+/* Servicios: texto y lista en paralelo en escritorio. */
+.services-grid {
+  display: grid;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+/* Separa verticalmente las tres filas de servicios. */
+.service-list {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Alinea el icono circular y la descripción de cada servicio. */
+.service-item {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: start;
+  gap: 0.8rem;
+}
+
+/* Fondo acento del icono, con el texto SVG en el color oscuro de contraste. */
+.service-icon {
+  display: grid;
+  width: 2.05rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Estilo de los trazos de los iconos vectoriales. */
+.service-icon svg {
+  width: 1.05rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+/* Nombre del servicio. */
+.service-item h3 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Descripción de cada servicio. */
+.service-item p {
+  max-width: 22rem;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+
+/* Preguntas y boletín: apilados en móvil y en dos columnas en pantallas mayores. */
+.help-grid {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Líneas para distinguir las preguntas. */
+.faq-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* summary funciona como control nativo para abrir la respuesta. */
+.faq-item summary {
+  position: relative;
+  padding: 0.8rem 1.9rem 0.8rem 0;
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Signo más dibujado con CSS cuando la respuesta está cerrada. */
+.faq-item summary::after {
+  position: absolute;
+  top: 50%;
+  right: 0.15rem;
+  display: grid;
+  width: 1rem;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  content: "+";
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Cambia el más por un menos mientras la respuesta está abierta. */
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+/* Respuesta de la pregunta expandida. */
+.faq-item p {
+  padding: 0 1.5rem 0.8rem 0;
+  color: var(--color-muted);
+  font-size: 0.65rem;
+}
+
+/* Ancho del título y párrafo del boletín. */
+.newsletter h2 {
+  max-width: 16ch;
+  margin-top: 0;
+}
+
+.newsletter > p {
+  max-width: 20rem;
+}
+
+/* El formulario del boletín se alinea a su columna, no al centro de la página. */
+.newsletter .subscribe-form {
+  width: min(100%, 18rem);
+  margin: 0.8rem 0 0;
+}
+
+/* Espacio de la sección de testimonios. */
+.testimonials-section {
+  padding-top: 3.3rem;
+  padding-bottom: 3rem;
+}
+
+/* Título y puntos indicadores en una fila. */
+.testimonials-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.testimonials-heading h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+/* Indicadores circulares que enlazan con cada testimonio. */
+.testimonial-indicators {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.38rem;
+  padding-bottom: 0.15rem;
+}
+
+.testimonial-indicators a {
+  display: block;
+  width: 1.45rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Estado destacado inicial y hover del indicador. */
+.testimonial-indicators a:first-child,
+.testimonial-indicators a:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+/* Carrusel CSS: overflow permite deslizar y scroll-snap alinea las tarjetas. */
+.testimonial-track {
+  display: grid;
+  grid-auto-columns: minmax(min(82vw, 17rem), 1fr);
+  grid-auto-flow: column;
+  gap: 0.7rem;
+  overflow-x: auto;
+  margin-top: 1rem;
+  padding: 0.1rem 0.1rem 0.8rem;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-muted) transparent;
+}
+
+/* Cada tarjeta se detiene al principio del área visible. */
+.testimonial-track > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Distribuye la cita y los datos de la persona dentro de la tarjeta. */
+.testimonial-card {
+  display: flex;
+  min-height: 10rem;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  scroll-margin-inline: 0.35rem;
+}
+
+/* La primera tarjeta usa el acento de la referencia; el texto conserva contraste. */
+.testimonial-track > li:first-child .testimonial-card {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.testimonial-card blockquote p {
+  font-size: 0.65rem;
+  line-height: 1.55;
+}
+
+/* Avatar, nombre y cargo se agrupan en una fila. */
+.testimonial-person {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+/* Círculo con iniciales; el nombre completo se anuncia al lado. */
+.avatar {
+  display: grid;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.testimonial-person h3 {
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.testimonial-person p {
+  margin-top: 0.1rem;
+  color: var(--color-muted);
+  font-size: 0.52rem;
+}
+
+/* El cargo de la primera tarjeta usa el mismo color de contraste del acento. */
+.testimonial-track > li:first-child .testimonial-person p {
+  color: var(--color-on-accent);
+}
+
+/* Pie de página con el token específico de fondo. */
+.site-footer {
+  background: var(--color-footer);
+}
+
+/* Copyright y enlaces se alinean en escritorio y pueden apilarse en móvil. */
+.footer-content {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-content > p,
+.footer-nav a {
+  color: var(--color-muted);
+  font-size: 0.55rem;
+}
+
+/* Enlaces del pie se distribuyen en fila y pueden pasar a la línea siguiente. */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem 0.9rem;
+}
