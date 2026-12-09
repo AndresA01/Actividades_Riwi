@@ -805,3 +805,79 @@ svg {
     font-size: 0.58rem;
   }
 }
+
+/* En escritorio se sustituye details por una barra de navegación horizontal. */
+@media (min-width: 760px) {
+  .site-header__inner {
+    min-height: 76px;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: block;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-list a {
+    padding: 0.45rem 0.55rem;
+    color: var(--color-muted);
+    font-size: 0.65rem;
+  }
+
+  .nav-list a:hover,
+  .nav-list a:focus-visible {
+    color: var(--color-accent);
+  }
+
+  .hero {
+    padding-block: 4rem 8rem;
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .about-grid {
+    gap: 3rem;
+  }
+
+  .services-grid {
+    gap: 3.5rem;
+  }
+
+  .service-list {
+    gap: 0.85rem;
+  }
+
+  .help-grid {
+    gap: 3rem;
+  }
+
+  .testimonials-section {
+    padding-block: 3.5rem 2.7rem;
+  }
+
+  .testimonial-track {
+    grid-auto-columns: calc((100% - 1.4rem) / 3);
+    overflow-x: auto;
+  }
+
+  .testimonial-card {
+    min-height: 10.5rem;
+    padding: 1rem;
+  }
+
+  .footer-content > p,
+  .footer-nav a {
+    font-size: 0.58rem;
+  }
+}
