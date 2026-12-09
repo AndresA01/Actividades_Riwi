@@ -678,3 +678,54 @@ svg {
   justify-content: flex-end;
   gap: 0.3rem 0.9rem;
 }
+
+.footer-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* A partir de 560 px el contenido gana márgenes y las secciones forman columnas. */
+@media (min-width: 560px) {
+  .container {
+    width: min(calc(100% - 3rem), var(--content-width));
+  }
+
+  .hero {
+    padding-block: 4.6rem 7.5rem;
+  }
+
+  .hero__content > p {
+    font-size: 0.88rem;
+  }
+
+  .section {
+    padding-block: 3.8rem;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .about-image {
+    aspect-ratio: 1.12;
+  }
+
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .help-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 2.5rem;
+  }
+
+  .testimonial-track {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .footer-content > p,
+  .footer-nav a {
+    font-size: 0.62rem;
+  }
+}
