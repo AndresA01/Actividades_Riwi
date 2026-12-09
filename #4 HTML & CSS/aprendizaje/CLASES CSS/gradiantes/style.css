@@ -1,0 +1,13 @@
+body {
+    background-color: #0f0;
+}
+
+.box {
+    width: 400px;
+    height: 400px;
+    background-color: red;
+    background: linear-gradient(black, transparent);
+    background: linear-gradient(to top blue, black);
+    background: radial-gradient()
+    background: conic-gradient()
+}
