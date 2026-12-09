@@ -8,6 +8,7 @@ on:
     paths:
       - '#4 HTML & CSS/parche-dev/**'
       - '#4 HTML & CSS/rueda-libre/**'
+      - '#4 HTML & CSS/PRUEBA HTML & CSS/**'
       - '.github/workflows/deploy-parche-dev.yml'
 
   workflow_dispatch:
@@ -37,9 +38,11 @@ jobs:
         run: |
           mkdir -p public/parche-dev
           mkdir -p public/rueda-libre
+          mkdir -p public/prueba-html-css
 
           cp -a "#4 HTML & CSS/parche-dev/." public/parche-dev/
           cp -a "#4 HTML & CSS/rueda-libre/." public/rueda-libre/
+          cp -a "#4 HTML & CSS/PRUEBA HTML & CSS/." public/prueba-html-css/
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
