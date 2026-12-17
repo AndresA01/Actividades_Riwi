@@ -1,14 +1,15 @@
-✔ inicia vacío y permite recorrer los cuatro estados (6.3433ms)
-✔ pregunta de ejemplo: espera, respuesta y fuente local (1.7452ms)
-✔ pregunta fuera del ejemplo: error honesto y salida humana (1.7262ms)
-✔ cambiar de estado cancela la respuesta pendiente (0.6639ms)
-✔ la pregunta vacía muestra una indicación visible (0.7695ms)
-✔ los enlaces internos apuntan a secciones y archivos existentes (37.4697ms)
-ℹ tests 6
+✔ inicia vacío y permite recorrer los cuatro estados (1.7715ms)
+✔ pregunta de ejemplo: espera, respuesta y fuente local (0.9098ms)
+✔ pregunta fuera del ejemplo: error honesto y salida humana (0.9997ms)
+✔ cambiar de estado cancela la respuesta pendiente (0.4308ms)
+✔ la pregunta vacía muestra una indicación visible (0.4865ms)
+✔ los enlaces internos apuntan a secciones y archivos existentes (10.5359ms)
+✔ el aviso de límites aparece junto al campo de pregunta (0.152ms)
+ℹ tests 7
 ℹ suites 0
-ℹ pass 6
+ℹ pass 7
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 235.7516
+ℹ duration_ms 93.1826

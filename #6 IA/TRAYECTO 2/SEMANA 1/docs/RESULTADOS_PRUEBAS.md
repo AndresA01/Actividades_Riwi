@@ -14,8 +14,9 @@
 | Cancelación de una respuesta pendiente al cambiar de estado | Aprobado |
 | Pregunta vacía: indicación visible, foco y marcado accesible del campo | Aprobado después de corregir |
 | Integridad de los enlaces internos, secciones y archivos enlazados | Aprobado |
+| Aviso de límites visible junto al campo de pregunta | Aprobado después de corregir |
 
-La primera ejecución terminó con **4/5 aprobados**: la pregunta vacía devolvía el foco, pero no mostraba ninguna indicación. Se añadió un mensaje junto al campo, `aria-invalid` y un estilo de error. Al escribir una pregunta, el mensaje desaparece. Después se agregó la comprobación de enlaces. La ejecución final terminó con **6/6 aprobados**. La salida exacta está en [`salida-pruebas.txt`](salida-pruebas.txt).
+La primera ejecución terminó con **4/5 aprobados**: la pregunta vacía devolvía el foco, pero no mostraba ninguna indicación. Se añadió un mensaje junto al campo, `aria-invalid` y un estilo de error. Al escribir una pregunta, el mensaje desaparece. Una revisión de la rúbrica llevó a repetir el aviso de límites junto al campo. Después se agregaron comprobaciones de enlaces y del aviso. La ejecución final terminó con **7/7 aprobados**. La salida exacta está en [`salida-pruebas.txt`](salida-pruebas.txt).
 
 Ejecutar de nuevo desde esta carpeta:
 

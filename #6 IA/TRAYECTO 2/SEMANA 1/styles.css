@@ -133,6 +133,7 @@ h1, h2, h3, p { margin-top: 0; }
 .button--outline { border-color: #d6cefb; background: white; color: #5f48c5; }
 .composer { padding: 17px 27px 20px; border-top: 1px solid #e9ecf3; }
 .composer label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 800; }
+.composer > .composer__limit { margin: 0 0 10px; color: #61539b; font-size: 11px; line-height: 1.5; }
 .composer__row { display: flex; gap: 9px; }
 .composer input { flex: 1; width: 100%; min-width: 0; min-height: 44px; padding: 10px 13px; border: 1px solid #dce2ed; border-radius: 10px; background: #fbfcff; color: var(--ink); font-size: 12px; }
 .composer input::placeholder { color: #a4acb9; }

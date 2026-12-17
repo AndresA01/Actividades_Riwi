@@ -146,3 +146,9 @@ test('los enlaces internos apuntan a secciones y archivos existentes', () => {
     }
   }
 });
+
+test('el aviso de límites aparece junto al campo de pregunta', () => {
+  const form = html.match(/<form class="composer"[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form, 'Falta el formulario de preguntas');
+  assert.match(form, /Respuestas simuladas: no consulta fuentes en vivo ni reemplaza a un coach/);
+});
