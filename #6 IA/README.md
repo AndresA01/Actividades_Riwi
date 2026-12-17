@@ -13,6 +13,7 @@ Documentar y organizar las actividades realizadas, los procesos de análisis, la
 | `TRES CUPOS, OCHO ESTUDIANTES/` | Ejercicio de análisis y toma de decisiones para asignar tres cupos de acompañamiento académico entre ocho estudiantes. Se consideran criterios como notas, asistencia, contexto individual, riesgo académico y pertinencia de los recursos disponibles. |
 | `EJERCICIOS DE ORDENAR/` | Ejercicios de lógica algorítmica desarrollados en Python para ordenar tres números. Incluye soluciones, pruebas y comparación de diferentes estrategias. |
 | `WEB CON IA/` | Prototipo web funcional (MVP) para la gestión de inventario y preventa textil de **Divina Providencia**. Está orientado al control de bodega y a la preventa en ruta. |
+| `TRAYECTO 2/SEMANA 1/` | Maqueta navegable del asistente de conocimiento para la Semana 1 de IA del Trayecto 2, con cuatro estados, flujo, fuente, aviso de límites y salida hacia un coach. |
 
 ## 🧩 Actividades del repositorio
 
@@ -48,6 +49,12 @@ Documentar y organizar las actividades realizadas, los procesos de análisis, la
 - Flujo de preventa en ruta.
 - Prototipo mínimo viable (MVP).
 - Despliegue mediante Vercel.
+
+### 4. IA · Trayecto 2 · Semana 1
+
+**Propósito:** traducir un caso de uso de IA en una experiencia concreta antes de conectar un modelo. La maqueta en `TRAYECTO 2/SEMANA 1/index.html` muestra el recorrido de una consulta, una respuesta de ejemplo con fuente, un error honesto y la salida a una persona.
+
+**Evidencia:** `TRAYECTO 2/SEMANA 1/README.md` explica la organización de la semana y el estado de la prueba con otro equipo.
 
 ## 🚀 Enlaces de interés
 

@@ -2,7 +2,15 @@
 
 ## Revisión propia
 
-Pendiente de completar tras abrir la maqueta en navegador de escritorio y móvil. Se comprobarán los cuatro estados, el enlace de la fuente, el botón de ayuda, la lectura del aviso y la navegación por teclado.
+El 17 de diciembre se verificó el código antes de solicitar la prueba externa:
+
+- `node --check script.js` terminó sin errores de sintaxis.
+- `index.html` tiene 18 identificadores únicos; no hay identificadores duplicados.
+- Los cuatro controles `data-state` tienen un panel `data-panel` correspondiente: `empty`, `loading`, `answer` y `error`.
+- Los elementos HTML de apertura y cierre están equilibrados, al igual que las llaves de CSS.
+- La página de fuente local existe en `docs/fuente.html`.
+
+La vista local no pudo abrirse en el navegador integrado por una restricción de acceso a archivos locales y tiempo de espera en `localhost`. Queda pendiente una inspección visual en el navegador del usuario, incluida la pantalla móvil y la navegación por teclado. Estas comprobaciones estáticas no sustituyen la prueba con otro equipo.
 
 ## Prueba con otro equipo
 
