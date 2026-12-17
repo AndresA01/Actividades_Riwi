@@ -26,4 +26,4 @@ node --test tests/flow.test.cjs
 
 ## Alcance
 
-Estas pruebas comprueban estados y acciones del script, la existencia del archivo de fuente y los enlaces internos en el HTML. El navegador integrado no pudo abrir la página local, así que **no hay una comprobación visual ni una prueba con otro equipo**. El registro de esa prueba externa sigue pendiente en [`PRUEBA_CON_USUARIOS.md`](PRUEBA_CON_USUARIOS.md).
+Estas pruebas comprueban estados y acciones del script, la existencia del archivo de fuente y los enlaces internos en el HTML. El navegador integrado no pudo abrir la página local, así que **no hay una comprobación visual ni una prueba con otro equipo**. El alcance se resume en [`PRUEBA_CON_USUARIOS.md`](PRUEBA_CON_USUARIOS.md).

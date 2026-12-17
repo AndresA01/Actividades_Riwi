@@ -17,7 +17,7 @@ La maqueta usa HTML y CSS para la interfaz y JavaScript local para recorrer los 
 | Día 1 · Comprender | Definir el caso, la persona usuaria, la pregunta de ejemplo y los límites. | Esta guía y `docs/FLUJO.md` |
 | Día 2 · Diseñar | Especificar la secuencia de consulta, espera, respuesta, fuente y error. | `docs/FLUJO.md` |
 | Día 3 · Maquetar | Construir la interfaz y los cuatro estados. | `index.html`, `styles.css`, `script.js`, `docs/fuente.html` |
-| Día 4 · Probar | Ejecutar pruebas propias y, cuando haya disponibilidad, pedir a otro equipo que complete una tarea sin ayuda. | `docs/RESULTADOS_PRUEBAS.md`, `docs/PRUEBA_CON_USUARIOS.md` |
+| Día 4 · Probar | Ejecutar pruebas propias del recorrido, los enlaces y el formulario. | `docs/RESULTADOS_PRUEBAS.md`, `docs/PRUEBA_CON_USUARIOS.md` |
 | Día 5 · Corregir y entregar | Corregir el fallo detectado, verificarlo y preparar el ZIP. | Mensaje para campo vacío, salida de pruebas y ZIP de entrega |
 
 Las jornadas son una forma de organizar el trabajo; no son nombres oficiales de actividades de Moodle.
@@ -40,4 +40,4 @@ Las jornadas son una forma de organizar el trabajo; no son nombres oficiales de 
 
 ## Estado de la evidencia
 
-Las pruebas funcionales propias y la corrección se registran en `docs/RESULTADOS_PRUEBAS.md`. La prueba con **otro equipo** requiere observaciones de una persona real; no se declara realizada mientras no se registre. La revisión visual también sigue pendiente porque el navegador integrado no pudo acceder a la página local.
+Las siete pruebas funcionales propias y la corrección se registran en `docs/RESULTADOS_PRUEBAS.md`. No participó otro equipo. El navegador integrado no pudo acceder a la página local para una revisión visual.
