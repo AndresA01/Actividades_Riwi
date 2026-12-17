@@ -136,6 +136,7 @@ h1, h2, h3, p { margin-top: 0; }
 .composer__row { display: flex; gap: 9px; }
 .composer input { flex: 1; width: 100%; min-width: 0; min-height: 44px; padding: 10px 13px; border: 1px solid #dce2ed; border-radius: 10px; background: #fbfcff; color: var(--ink); font-size: 12px; }
 .composer input::placeholder { color: #a4acb9; }
+.composer input[aria-invalid="true"] { border-color: #b74852; background: #fffafa; }
 .composer__row button { min-width: 82px; border: 0; border-radius: 10px; background: var(--violet); color: white; font-size: 12px; font-weight: 750; }
 .composer__row button:hover { background: var(--violet-dark); }
 .composer > p { margin: 8px 0 0; color: #949ca9; font-size: 11px; }

@@ -3,6 +3,8 @@ const stateButtons = [...document.querySelectorAll('[data-state]')];
 const panels = [...document.querySelectorAll('[data-panel]')];
 const questionInput = document.querySelector('#question-input');
 const questionForm = document.querySelector('#question-form');
+const questionHelp = document.querySelector('#question-help');
+const defaultQuestionHelp = questionHelp.textContent;
 const errorDetail = document.querySelector('#error-detail');
 const sampleQuestion = '¿Qué estados debe tener la maqueta?';
 
@@ -40,10 +42,14 @@ function isSampleQuestion(question) {
 function ask(question) {
   const trimmed = question.trim();
   if (!trimmed) {
+    questionInput.setAttribute('aria-invalid', 'true');
+    questionHelp.textContent = 'Escribe una pregunta o selecciona la sugerencia para continuar.';
     questionInput.focus();
     return;
   }
 
+  questionInput.removeAttribute('aria-invalid');
+  questionHelp.textContent = defaultQuestionHelp;
   showQuestion(trimmed);
   showState('loading');
   pendingTimer = window.setTimeout(() => {
@@ -74,6 +80,13 @@ document.querySelector('#example-question').addEventListener('click', () => {
 questionForm.addEventListener('submit', (event) => {
   event.preventDefault();
   ask(questionInput.value);
+});
+
+questionInput.addEventListener('input', () => {
+  if (questionInput.value.trim()) {
+    questionInput.removeAttribute('aria-invalid');
+    questionHelp.textContent = defaultQuestionHelp;
+  }
 });
 
 document.querySelector('#show-error').addEventListener('click', () => {
