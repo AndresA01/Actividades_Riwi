@@ -1,0 +1,14 @@
+✔ inicia vacío y permite recorrer los cuatro estados (6.3433ms)
+✔ pregunta de ejemplo: espera, respuesta y fuente local (1.7452ms)
+✔ pregunta fuera del ejemplo: error honesto y salida humana (1.7262ms)
+✔ cambiar de estado cancela la respuesta pendiente (0.6639ms)
+✔ la pregunta vacía muestra una indicación visible (0.7695ms)
+✔ los enlaces internos apuntan a secciones y archivos existentes (37.4697ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.7516

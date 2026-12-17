@@ -12,6 +12,8 @@ El 17 de diciembre se verificó el código antes de solicitar la prueba externa:
 
 La vista local no pudo abrirse en el navegador integrado por una restricción de acceso a archivos locales y tiempo de espera en `localhost`. Queda pendiente una inspección visual en el navegador del usuario, incluida la pantalla móvil y la navegación por teclado. Estas comprobaciones estáticas no sustituyen la prueba con otro equipo.
 
+Después se ejecutaron pruebas funcionales propias. El resultado y la corrección del formulario vacío están en [`RESULTADOS_PRUEBAS.md`](RESULTADOS_PRUEBAS.md). Tampoco sustituyen la prueba con otra persona.
+
 ## Prueba con otro equipo
 
 **Estado:** pendiente. No se atribuye esta prueba a una persona que no haya usado la maqueta.
