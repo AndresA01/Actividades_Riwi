@@ -1,0 +1,19 @@
+✔ oculta correo, celular y documento antes de mostrar la pregunta (1.2431ms)
+✔ conserva números cortos y textos que no contienen esos formatos (0.0786ms)
+✔ detecta salud, educación y dinero como temas de alto impacto (0.3117ms)
+✔ una consulta ordinaria no activa la derivación (0.2455ms)
+✔ bloquea recomendaciones distintas cuando solo cambia el género (0.1757ms)
+✔ un par equivalente con la misma recomendación no muestra diferencia (0.0743ms)
+✔ un par con desempeño distinto no se considera comparable (0.0525ms)
+✔ avisa cuántas fuentes hay y advierte cuando no hay ninguna (0.1312ms)
+✔ la interfaz muestra solo el texto protegido y borra el campo original (1.4256ms)
+✔ la interfaz bloquea el caso sesgado y deriva el alto impacto (0.8063ms)
+✔ la página ofrece salida humana y declara que es una simulación (0.083ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.4399
