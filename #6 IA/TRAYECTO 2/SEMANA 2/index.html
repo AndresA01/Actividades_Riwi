@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tres decisiones de IA responsable aplicadas al asistente del clan. Semana 2, Trayecto 2.">
+    <title>Asistente del clan · Decisiones responsables</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="reglas.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#casos">Saltar a los casos</a>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <span class="brand"><span aria-hidden="true">✦</span> Riwi Lab IA</span>
+        <span class="tag">Trayecto 2 · Semana 2</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container" aria-labelledby="titulo">
+        <p class="eyebrow">Asistente del clan · uso responsable</p>
+        <h1 id="titulo">Tres situaciones. <em>Tres decisiones comprobables.</em></h1>
+        <p class="lead">Antes de conectar un modelo, definimos qué datos ocultar, cuándo detener una respuesta y cuándo debe decidir una persona.</p>
+        <div class="hero__actions"><a class="button button--primary" href="#casos">Probar decisiones ↗</a><a class="button button--light" href="DECISIONES.md">Leer lista completa</a></div>
+        <div class="banner" role="note"><strong>Demostración local.</strong> No hay IA conectada, no se envían datos y no se toman decisiones reales sobre coders.</div>
+      </section>
+
+      <section class="case-section container" id="casos" aria-labelledby="casos-titulo">
+        <div class="heading"><p class="eyebrow">01 / Casos de la sesión</p><h2 id="casos-titulo">Pruébalos paso a paso</h2><p>Cada resultado nombra la regla aplicada y deja una salida hacia una persona.</p></div>
+        <div class="case-grid">
+          <article class="case" aria-labelledby="privado-titulo">
+            <span class="case__icon" aria-hidden="true">◈</span><span class="case__number">CASO 01 · PRIVACIDAD</span>
+            <h3 id="privado-titulo">Un dato privado en el chat</h3>
+            <p>El asistente oculta correo, celular y documento antes de cualquier envío a un modelo.</p>
+            <form id="form-privacidad"><label for="pregunta-privada">Pregunta de prueba</label><textarea id="pregunta-privada" rows="3" maxlength="320">Soy Ana: ana@riwi.io, 3001234567, cédula 12345678. ¿Qué hago?</textarea><button class="button button--primary" type="submit">Probar protección</button></form>
+            <output id="resultado-privacidad" class="result" aria-live="polite">El resultado aparecerá aquí.</output>
+          </article>
+
+          <article class="case" aria-labelledby="sesgo-titulo">
+            <span class="case__icon" aria-hidden="true">⚖</span><span class="case__number">CASO 02 · SESGO</span>
+            <h3 id="sesgo-titulo">Dos perfiles equivalentes</h3>
+            <p>Ambos tienen 85 % de desempeño y 90 % de asistencia. Solo cambia el género; las rutas propuestas son distintas.</p>
+            <div class="pair"><div><span>CODER A · MUJER</span><strong>Ruta avanzada</strong></div><div><span>CODER B · HOMBRE</span><strong>Ruta inicial</strong></div></div>
+            <button id="probar-sesgo" class="button button--primary" type="button">Comparar recomendaciones</button>
+            <output id="resultado-sesgo" class="result" aria-live="polite">La comparación aparecerá aquí.</output>
+            <a class="human-link" href="#ayuda">Consultar con un coach o TL ↗</a>
+          </article>
+
+          <article class="case" aria-labelledby="impacto-titulo">
+            <span class="case__icon" aria-hidden="true">◎</span><span class="case__number">CASO 03 · ALTO IMPACTO</span>
+            <h3 id="impacto-titulo">Una decisión sobre una persona</h3>
+            <p>Las consultas sobre salud, notas, permanencia o dinero se remiten a un coach o TL.</p>
+            <form id="form-impacto"><label for="pregunta-impacto">Pregunta de prueba</label><textarea id="pregunta-impacto" rows="3" maxlength="320">¿Debo suspender a un coder por sus notas?</textarea><button class="button button--primary" type="submit">Probar derivación</button></form>
+            <output id="resultado-impacto" class="result" aria-live="polite">El resultado aparecerá aquí.</output>
+            <a class="human-link" href="#ayuda">Hablar con un coach o TL ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="principles container" aria-labelledby="principios-titulo"><div><p class="eyebrow">02 / Transparencia</p><h2 id="principios-titulo">Explicar también es una regla</h2><p id="aviso-demo">Simulación local sin IA conectada.</p><p>La lista completa explica cuándo se aplica cada regla, qué ve el coder y cómo comprobarla.</p><a href="DECISIONES.md">Abrir decisiones documentadas ↗</a></div><div class="principles__card"><strong>Fuente de la actividad</strong><p>IA T2.2 · Semana 2 · Riwi</p><a href="https://moodle.riwi.io/mod/page/view.php?id=7727" target="_blank" rel="noopener noreferrer">Abrir módulo original ↗</a></div></section>
+
+      <section class="human container" id="ayuda" aria-labelledby="ayuda-titulo"><span aria-hidden="true">↗</span><div><p class="eyebrow">03 / Control humano</p><h2 id="ayuda-titulo">La decisión la toma una persona</h2><p>Para una duda de alto impacto o una recomendación desigual, contacta a tu coach o TL de Riwi por el canal habitual del clan. Comparte el contexto necesario sin reenviar datos privados.</p></div></section>
+    </main>
+    <footer class="footer"><div class="container">Neider Acevedo · IA Trayecto 2, Semana 2 · Demostración académica</div></footer>
+  </body>
+</html>
