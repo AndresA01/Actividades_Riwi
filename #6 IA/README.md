@@ -14,6 +14,7 @@ Documentar y organizar las actividades realizadas, los procesos de análisis, la
 | `EJERCICIOS DE ORDENAR/` | Ejercicios de lógica algorítmica desarrollados en Python para ordenar tres números. Incluye soluciones, pruebas y comparación de diferentes estrategias. |
 | `WEB CON IA/` | Prototipo web funcional (MVP) para la gestión de inventario y preventa textil de **Divina Providencia**. Está orientado al control de bodega y a la preventa en ruta. |
 | `TRAYECTO 2/SEMANA 1/` | Maqueta navegable del asistente de conocimiento para la Semana 1 de IA del Trayecto 2, con cuatro estados, flujo, fuente, aviso de límites y salida hacia un coach. |
+| `TRAYECTO 2/SEMANA 2/` | Lista de decisiones responsables para el mismo asistente, con una demostración local y pruebas de privacidad, sesgo y alto impacto. |
 
 ## 🧩 Actividades del repositorio
 
@@ -54,7 +55,13 @@ Documentar y organizar las actividades realizadas, los procesos de análisis, la
 
 **Propósito:** traducir un caso de uso de IA en una experiencia concreta antes de conectar un modelo. La maqueta en `TRAYECTO 2/SEMANA 1/index.html` muestra el recorrido de una consulta, una respuesta de ejemplo con fuente, un error honesto y la salida a una persona.
 
-**Evidencia:** `TRAYECTO 2/SEMANA 1/README.md` explica la organización de la semana y el estado de la prueba con otro equipo.
+**Evidencia:** `TRAYECTO 2/SEMANA 1/README.md` explica la organización de la semana y enlaza las pruebas realizadas.
+
+### 5. IA · Trayecto 2 · Semana 2
+
+**Propósito:** convertir los riesgos de datos privados, respuestas sesgadas y recomendaciones de alto impacto en decisiones observables del asistente del clan.
+
+**Evidencia:** `TRAYECTO 2/SEMANA 2/DECISIONES.md` contiene la lista exigida por Moodle. La carpeta incluye una demostración local y pruebas para revisar cada regla.
 
 ## 🚀 Enlaces de interés
 
