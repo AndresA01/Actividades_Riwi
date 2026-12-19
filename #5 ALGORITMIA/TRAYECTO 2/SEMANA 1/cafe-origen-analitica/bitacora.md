@@ -180,3 +180,22 @@ Se elimina el factor constante en Big O: cuatro recorridos siguen siendo O(n). D
 El informe [RENDIMIENTO.md](./RENDIMIENTO.md) clasifica las funciones de los Días 1 y 2, incluye mediciones a 10.000 ventas y proyecta 1.000.000. El mayor riesgo es clientes recurrentes: 351 ms a 10.000, frente a menos de 1 ms de los recorridos simples en esta ejecución. La optimización propuesta reemplaza comparaciones repetidas por búsqueda en Set o Map.
 
 Revisión de consistencia: la primera proyección del ranking lo trataba como O(n) sin condición. Se corrigió a **O(n + p log p)**, donde `p` es el número de productos distintos; la proyección numérica se declara válida solo con el catálogo fijo de esta muestra.
+
+## MiniReto 9 · Clientes recurrentes en tiempo lineal
+
+1. **Entender:** entrada: ventas; salida: códigos que aparecen en dos o más registros, sin duplicados. El registro con cantidad 0 sigue siendo una compra registrada.
+2. **Ejemplos:** `[] → []`, `[C01] → []`, `[C01,C02,C01] → [C01]`; la muestra produce C01, C02 y C03.
+3. **Fuerza bruta:** el doble ciclo compara pares; O(n²) comparaciones y costo adicional de `includes`.
+4. **Optimizar:** conservar los clientes vistos en un `Set` y los repetidos en otro; o contar apariciones en un `Map`.
+5. **Implementar:** `clientesRecurrentesSet`, `comprasPorCliente` y `clientesRecurrentesMap` en `src/recurrentes.js`.
+6. **Probar:** comparación ordenada entre las tres versiones para 12 y 5.000 ventas, además de vacíos y 100.000 ventas generadas. El orden de descubrimiento puede variar, así que se ordena solo para comparar.
+
+Las soluciones nuevas son O(n) en tiempo y O(u) en memoria, donde `u` es el número de clientes únicos. Se compra memoria para evitar las comparaciones repetidas. Se ejecutó `node src/compararRecurrentes.js`:
+
+| Ventas | Original | Set | Map |
+| ---: | ---: | ---: | ---: |
+| 1.000 | 2,9 ms | 0,5 ms | 0,1 ms |
+| 10.000 | 370,7 ms | 1,7 ms | 0,9 ms |
+| 100.000 | 40,8 s en medición previa | 13,5 ms | 13,9 ms |
+
+Los tiempos individuales tienen ruido de calentamiento y carga, pero el crecimiento de Set y Map sigue el orden lineal; ambos cumplieron el límite de un segundo a 100.000. La versión original ya había tardado 40,8 s con 100.000 ventas y no se repitió aquí.
