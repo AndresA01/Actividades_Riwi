@@ -93,9 +93,28 @@ function ventasDelDia(ventas, fecha) {
   return ventas.filter((venta) => venta.fecha === fecha);
 }
 
+function totalCiudadCadena(ventas, ciudad) {
+  const buscada = normalizarCiudad(ciudad);
+  return ventas
+    .map((venta) => ({ ciudad: normalizarCiudad(venta.ciudad), venta }))
+    .filter((item) => item.ciudad === buscada)
+    .map((item) => valorVenta(item.venta))
+    .reduce((total, valor) => total + valor, 0);
+}
+
+function totalCiudadUnaPasada(ventas, ciudad) {
+  const buscada = normalizarCiudad(ciudad);
+  let total = 0;
+  for (const venta of ventas) {
+    if (normalizarCiudad(venta.ciudad) === buscada) total += valorVenta(venta);
+  }
+  return total;
+}
+
 module.exports = {
   valorVenta, normalizarCiudad, totalVendido, unidadesVendidas,
   ventaMayor, ticketPromedio, ventasPorCiudad,
   totalVendidoM, unidadesVendidasM, ventasPorCiudadM,
   totalPorCiudad, unidadesPorProducto, topProductosPorValor, ventasDelDia,
+  totalCiudadCadena, totalCiudadUnaPasada,
 };

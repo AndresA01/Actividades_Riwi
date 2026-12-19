@@ -150,3 +150,27 @@ Se ejecutó `node src/medirRecurrentes.js` con `console.time` y `performance.now
 Al duplicar n, el tiempo se acerca a cuatro veces: de 4.000 a 8.000 fue 4,2× y de 8.000 a 16.000 fue 4,0×. La proyección `t(16.000) × (n / 16.000)²` da **36,2 s** para 100.000 y **60,3 min** para 1.000.000. Como 36,2 s es menos de dos minutos, se ejecutó también 100.000: **40,8 s**, próximo a la estimación. No se ejecutó 1.000.000.
 
 Para la gerente: cada nueva venta obliga a revisar más ventas anteriores. Con miles de compras, el reporte repite millones de comparaciones y deja de responder a tiempo.
+
+## MiniReto 7 · Tiempo, memoria y cadenas
+
+Con 10.000 ventas generadas, `totalCiudadCadena` y `totalCiudadUnaPasada` devuelven el mismo total para Bogotá; la prueba automatizada comprueba también el arreglo vacío y que los datos no mutan.
+
+| Versión | Recorridos | Arreglos intermedios | Tiempo | Memoria adicional |
+| --- | ---: | ---: | --- | --- |
+| Cadena map → filter → map → reduce | 4 (los dos últimos sobre coincidencias) | 3 | O(4n) = O(n) | O(n) |
+| Una pasada for...of | 1 | 0 | O(n) | O(1) |
+
+Se elimina el factor constante en Big O: cuatro recorridos siguen siendo O(n). Dejamos la versión de una pasada en el reporte por su menor memoria y menor tiempo de pared; la versión encadenada queda como comparación legible.
+
+### Espacio adicional del motor
+
+| Funciones | Espacio | Motivo |
+| --- | --- | --- |
+| valorVenta, normalizarCiudad, totalVendido, unidadesVendidas, ventaMayor, ticketPromedio, ventasPorCiudad, primeraVentaI, totalVendidoI, ventaMayorI, totalCiudadUnaPasada | O(1) | Solo escalares o una referencia al registro |
+| totalVendidoM, ventasPorCiudadM, totalCiudadCadena, ventasDelDia | O(n) | Crean uno o más arreglos derivados |
+| unidadesVendidasM | O(1) | Reduce conserva un escalar |
+| totalPorCiudad y totalPorCiudadI | O(c), hasta O(n) | Un acumulado por ciudad distinta |
+| unidadesPorProducto, topProductosPorValor | O(p), hasta O(n) | Diccionario y, en el ranking, lista de productos distintos |
+| clientesRecurrentes | O(r), hasta O(n) | Arreglo de clientes recurrentes |
+
+`c` es el número de ciudades, `p` el de productos y `r` el de clientes recurrentes. No se cuenta el arreglo de entrada.

@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { ventas } = require("../src/datos");
 const a = require("../src/analitica");
+const { generarVentas } = require("../src/generador");
 
 test("muestra completa", () => {
   assert.equal(a.totalVendido(ventas), 985000);
@@ -48,4 +49,13 @@ test("errores reportados: ciudad duplicada y día sin ventas", () => {
   assert.deepEqual(sinVentas, []);
   assert.equal(a.ticketPromedio(sinVentas), 0);
   assert.equal(a.totalVendido(sinVentas), 0);
+});
+
+test("cadena y una pasada coinciden con 10.000 ventas", () => {
+  const datos = generarVentas(10000);
+  const antes = JSON.stringify(datos);
+  assert.equal(a.totalCiudadCadena(datos, " Bogotá "), a.totalCiudadUnaPasada(datos, " Bogotá "));
+  assert.equal(a.totalCiudadCadena([], "Bogotá"), 0);
+  assert.equal(a.totalCiudadUnaPasada([], "Bogotá"), 0);
+  assert.equal(JSON.stringify(datos), antes);
 });
