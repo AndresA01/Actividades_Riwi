@@ -174,3 +174,9 @@ Se elimina el factor constante en Big O: cuatro recorridos siguen siendo O(n). D
 | clientesRecurrentes | O(r), hasta O(n) | Arreglo de clientes recurrentes |
 
 `c` es el número de ciudades, `p` el de productos y `r` el de clientes recurrentes. No se cuenta el arreglo de entrada.
+
+## MiniReto 8 · Informe v0.2
+
+El informe [RENDIMIENTO.md](./RENDIMIENTO.md) clasifica las funciones de los Días 1 y 2, incluye mediciones a 10.000 ventas y proyecta 1.000.000. El mayor riesgo es clientes recurrentes: 351 ms a 10.000, frente a menos de 1 ms de los recorridos simples en esta ejecución. La optimización propuesta reemplaza comparaciones repetidas por búsqueda en Set o Map.
+
+Revisión de consistencia: la primera proyección del ranking lo trataba como O(n) sin condición. Se corrigió a **O(n + p log p)**, donde `p` es el número de productos distintos; la proyección numérica se declara válida solo con el catálogo fijo de esta muestra.
