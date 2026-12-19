@@ -24,3 +24,41 @@
 ### Exploración
 
 `node src/explorar.js` muestra 12 registros; el primero es la venta 1, el último la venta 12 y la posición 4 (índice 4) contiene «Origen Sierra 500 g».
+
+## MiniReto 2 · Indicadores con ciclos
+
+### Plan en pseudocódigo
+
+| Función | Recorrido, condición y acumulación | Inicio |
+| --- | --- | --- |
+| valorVenta | Multiplicar cantidad por precio del registro | No hay recorrido |
+| totalVendido | Por cada venta sumar valorVenta | total = 0 |
+| unidadesVendidas | Por cada venta sumar cantidad | unidades = 0 |
+| ventaMayor | Por cada venta comparar valorVenta con la mejor; conservar el registro | mayor = null |
+| ticketPromedio | Por cada venta con cantidad > 0 sumar valorVenta y contar una compra | total = 0; contador = 0 |
+| ventasPorCiudad | Por cada venta, comparar ciudad normalizada y sumar valorVenta si coincide | total = 0 |
+
+La venta de cantidad cero sigue en el historial, pero no se cuenta como ticket. Se aceptan espacios y diferencias de mayúsculas en la búsqueda de ciudad. Un empate en ventaMayor conserva la primera venta.
+
+### Trazas manuales
+
+| id | valorVenta | total acumulado |
+| --- | ---: | ---: |
+| 1 | 84.000 | 84.000 |
+| 2 | 26.000 | 110.000 |
+| 3 | 95.000 | 205.000 |
+| 4 | 42.000 | 247.000 |
+| 5 | 135.000 | 382.000 |
+| 6 | 52.000 | 434.000 |
+| 7 | 120.000 | 554.000 |
+| 8 | 0 | 554.000 |
+| 9 | 90.000 | 644.000 |
+| 10 | 168.000 | 812.000 |
+| 11 | 95.000 | 907.000 |
+| 12 | 78.000 | 985.000 |
+
+Traza de Medellín, incluidos los nombres con distinta capitalización: ventas 1 (84.000), 4 (42.000), 5 (135.000) y 11 (95.000): **356.000**. El programa devuelve los mismos valores.
+
+### Pruebas y vacíos
+
+Se ejecutó `node --test tests/analitica.test.js` con el arreglo completo, uno de un elemento y uno vacío. Con el vacío, total, unidades, ticket y ciudad devuelven 0; ventaMayor devuelve null. El ticket de la muestra es 985.000 / 11 = 89.545,45 COP. Ningún resultado es NaN.
