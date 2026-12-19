@@ -1,4 +1,4 @@
-# Rendimiento · Café Origen v0.2
+# Rendimiento · Café Origen v0.2 y v1.0
 
 Medición local con Node.js: `node src/perfil.js`. Se generaron 10.000 ventas; cada tiempo es el promedio de cinco ejecuciones tras una de calentamiento, excepto `clientesRecurrentes` (una ejecución medida). Los tiempos son aproximaciones dependientes del equipo; las clases Big O se derivan del código. En la tabla, `n` es ventas, `c` ciudades distintas, `p` productos distintos y `r` clientes recurrentes.
 
@@ -51,4 +51,31 @@ El ensayo adicional de 100.000 ventas para el reporte original tardó **40,8 s**
 
 ## Plan de optimización
 
-Para clientes recurrentes, guardar en un `Set` los clientes ya vistos evita volver a buscar cada venta entre todas las siguientes. Otro `Set` conserva los repetidos sin duplicados. Alternativamente, un `Map` cuenta compras por cliente. Ambos métodos visitan cada venta una sola vez: O(n) tiempo y O(u) memoria, donde `u` es el número de clientes únicos. Esta mejora se implementará en el Día 3.
+Para clientes recurrentes, guardar en un `Set` los clientes ya vistos evita volver a buscar cada venta entre todas las siguientes. Otro `Set` conserva los repetidos sin duplicados. Alternativamente, un `Map` cuenta compras por cliente. Ambos métodos visitan cada venta una sola vez: O(n) tiempo y O(u) memoria, donde `u` es el número de clientes únicos. Esta mejora quedó implementada en el Día 3.
+
+## Resultado de la optimización v1.0
+
+| Función nueva | Tiempo | Memoria extra | Razón |
+| --- | --- | --- | --- |
+| clientesRecurrentesSet | O(n) | O(u) | Un recorrido, búsquedas en Set |
+| comprasPorCliente / clientesRecurrentesMap | O(n) | O(u) | Cuenta en Map y recorre u clientes |
+| comboRegalo | O(p) | O(p) | Una búsqueda de complemento por producto |
+| comboRegaloBruta | O(p²) | O(1) | Compara todos los pares; no se usa en el reporte final |
+| productoEstrellaPorCiudad | O(n) | O(n) peor caso | Una cuenta por combinación ciudad–producto |
+| primerClienteUnico | O(n) | O(u) | Dos recorridos y Map |
+| mejorSemana | O(d) | O(1) | Ventana de tamaño fijo |
+| mejorSemanaBruta | O(d·k) | O(1) | Suma k días por ventana; no se usa en el reporte final |
+| parMasCercano | O(p log p) | O(p) | Copia, ordena y recorre con dos punteros |
+
+`d` es el número de días, `k` el tamaño de ventana y `u` los clientes únicos. El reporte final usa las versiones optimizadas. El ranking por productos también tiene ordenamiento O(p log p), pero evita comparar ventas por pares.
+
+### Comparación con el mismo conjunto de análisis
+
+`node src/compararVersiones.js` calcula indicadores, agrupaciones, top y clientes recurrentes sobre el mismo arreglo generado. La columna «antes» usa la función original del Día 2; «después» usa Set y además incluye los análisis comerciales nuevos. Se mide el cálculo, sin el costo variable de imprimir en consola.
+
+| Ventas | Antes | v1.0 | Mejora |
+| ---: | ---: | ---: | ---: |
+| 10.000 | 347,276 ms | 5,838 ms | 59,5× |
+| 100.000 | 42.267,185 ms | 55,115 ms | 766,9× |
+
+`node src/reporte.js 100000` imprimió todas las secciones en **131,8 ms** en esta ejecución; el límite pedido es cinco segundos. No se observaron `NaN`, `undefined` ni ciudades duplicadas. Los resultados concretos de los datos aleatorios pueden variar entre ejecuciones.

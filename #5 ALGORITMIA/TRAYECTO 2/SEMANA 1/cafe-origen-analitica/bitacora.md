@@ -225,3 +225,26 @@ Primeras tres ventanas, k=7:
 La mejor semana de septiembre inicia el **día 24** y suma **3.670 miles de COP**. Con 100.000 días generados al azar, las dos versiones devolvieron el mismo día de inicio y total. En esta ejecución de `node src/compararVentanas.js`, la versión bruta tardó 1,85 ms y la ventana 0,61 ms; con k fijo en 7 ambas son lineales, pero la ventana evita volver a sumar seis días por cada posición. Un empate conserva la primera ventana. Si k excede la longitud o no es positivo, devuelve null.
 
 `parMasCercano` copia y ordena los precios: O(p log p) tiempo y O(p) memoria; el recorrido con dos punteros es O(p). Traza para 100.000 COP, precios en miles: 18+120=138 (bajar derecha); 18+95=113 (bajar derecha); 18+79=97 (guardar, subir izquierda); 26+79=105 (bajar derecha); 26+45=71 (subir izquierda); 35+45=80 (subir); 42+45=87 (subir, fin). Mejor: Filtros y Huila 1 kg, 97.000. Para 140.000 existe un par exacto de 140.000; para 40.000 devuelve null.
+
+## MiniReto 12 · Lanzamiento v1.0
+
+El reporte final integra todos los indicadores y los análisis nuevos; acepta la muestra original o `node src/reporte.js 100000`. La medición del comando completo con 100.000 ventas fue **131,8 ms**. La comparación calculada sobre los mismos datos en `RENDIMIENTO.md` registra 42.267 ms antes y 55,1 ms después para el núcleo analítico. Las funciones cuadráticas se conservan solo para comparación y no se llaman desde el reporte final.
+
+### Cierre de los 12 MiniRetos
+
+| MiniReto | Aporte | Estrategia |
+| ---: | --- | --- |
+| 1 | Datos y exploración | Arreglo de objetos, diccionario y casos borde |
+| 2 | Indicadores | Recorridos, contadores, acumuladores y máximo |
+| 3 | Agrupaciones y rankings | map, filter, reduce, diccionarios y sort |
+| 4 | Reporte v0.1 | Integración, formato y depuración |
+| 5 | Datos de carga | Generador y conteo de operaciones |
+| 6 | Diagnóstico lento | Trazas de pares y medición O(n²) |
+| 7 | Memoria | Comparación cadena vs una pasada |
+| 8 | Informe v0.2 | Big O, proyección y plan |
+| 9 | Recurrentes | Set y Map para evitar pares |
+| 10 | Campaña comercial | Complementos y frecuencias en Map |
+| 11 | Ventas en el tiempo | Ventana deslizante y dos punteros |
+| 12 | Lanzamiento | Reporte v1.0, comparación y documentación |
+
+Las pruebas cubren arreglos vacíos, datos repetidos, ciudades escritas de distintas formas, cantidad cero, presupuestos sin pareja y ventanas mayores que la serie. El informe distingue las mediciones de las proyecciones.
