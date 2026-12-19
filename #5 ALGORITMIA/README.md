@@ -1,5 +1,12 @@
 # Algoritmia y fundamentos de programación
 
+## Trayecto 2 · Algoritmia 2
+
+- [Semana 1: Analítica Café Origen](./TRAYECTO%202/SEMANA%201/cafe-origen-analitica/README.md) · 12 MiniRetos, reporte v1.0, bitácora e informe de rendimiento.
+- [Entrega ZIP de la Semana 1](./TRAYECTO%202/SEMANA%201/Riwi_Algoritmia_T2_Semana1_Neider_Acevedo.zip).
+
+Los ejercicios descritos más abajo corresponden al trayecto anterior y se conservan como material previo.
+
 Este repositorio reúne los ejercicios desarrollados durante las **semanas 1, 2 y 3** del proceso de aprendizaje de algoritmia y programación. El material incluye algoritmos escritos en **PSeInt** (`.psc`) y ejercicios implementados en **JavaScript** (`.js`).
 
 Los ejercicios trabajan progresivamente la construcción de algoritmos: desde instrucciones secuenciales y operaciones básicas hasta condiciones, operadores lógicos, ciclos, arreglos, funciones y manejo de objetos.
