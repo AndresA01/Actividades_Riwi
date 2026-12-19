@@ -124,3 +124,29 @@ Ejecutar `node src/medir.js`; los conteos son deterministas aunque el generador 
 | 100.000 | 1 | 100.000 | 199.999 | 100.000 |
 
 La predicción coincide: la primera operación es O(1); las otras tres son O(n), porque cada venta se visita una vez y `ventaMayorI` añade a lo sumo una comparación por visita. El conteo no incluye costos internos del motor JavaScript; mide las operaciones definidas en este ejercicio.
+
+## MiniReto 6 · Diagnóstico del reporte lento
+
+La versión original compara cada venta con todas las posteriores. En la muestra devuelve C01, C02 y C03.
+
+### Traza de cinco ventas
+
+Con los clientes `[C01, C02, C01, C03, C02]`, los pares examinados son 4 + 3 + 2 + 1 = **10**. Los pares iguales son posiciones (1, 3) y (2, 5); el resultado es `[C01, C02]`. En general se hacen `n(n−1)/2` comparaciones: 1.000 → 499.500 y 16.000 → 127.992.000.
+
+`recurrentes.includes` añade otra búsqueda lineal cada vez que encuentra un par con el mismo cliente. Su costo puede crecer con el número de clientes recurrentes y aumenta la constante de ejecución; una cota conservadora, si se analiza independientemente cada llamada dentro de los dos ciclos, es O(n³). El cuello de botella inequívoco ya es el doble ciclo O(n²).
+
+### Medición y proyección
+
+Se ejecutó `node src/medirRecurrentes.js` con `console.time` y `performance.now`. Los tiempos de pared varían por equipo y carga.
+
+| n | Comparaciones | Tiempo medido |
+| ---: | ---: | ---: |
+| 1.000 | 499.500 | 4,0 ms |
+| 2.000 | 1.999.000 | 14,0 ms |
+| 4.000 | 7.998.000 | 55,3 ms |
+| 8.000 | 31.996.000 | 232,3 ms |
+| 16.000 | 127.992.000 | 925,7 ms |
+
+Al duplicar n, el tiempo se acerca a cuatro veces: de 4.000 a 8.000 fue 4,2× y de 8.000 a 16.000 fue 4,0×. La proyección `t(16.000) × (n / 16.000)²` da **36,2 s** para 100.000 y **60,3 min** para 1.000.000. Como 36,2 s es menos de dos minutos, se ejecutó también 100.000: **40,8 s**, próximo a la estimación. No se ejecutó 1.000.000.
+
+Para la gerente: cada nueva venta obliga a revisar más ventas anteriores. Con miles de compras, el reporte repite millones de comparaciones y deja de responder a tiempo.
