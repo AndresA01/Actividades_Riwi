@@ -105,3 +105,22 @@ El reporte integra resumen general, ciudades, unidades por producto, top 3 por v
 | Corrección | La función comprueba el contador de compras válidas antes de dividir. El reporte imprime «Sin ventas · $0». |
 
 Prueba: `node --test tests/analitica.test.js` y `node src/reporte.js`. El reporte no contiene `NaN`, `undefined` ni grupos duplicados.
+
+## MiniReto 5 · Contar el trabajo
+
+### Predicción antes de medir
+
+Si n crece diez veces, `primeraVentaI` seguirá haciendo una operación; `totalVendidoI` y `totalPorCiudadI` harán diez veces las operaciones; `ventaMayorI` hará casi diez veces. El contador suma una visita por registro y, para la mayor venta, una comparación adicional desde el segundo registro.
+
+### Medición de operaciones
+
+Ejecutar `node src/medir.js`; los conteos son deterministas aunque el generador elija productos y ciudades al azar.
+
+| n | primeraVenta | totalVendido | ventaMayor | totalPorCiudad |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 1 | 100 | 199 | 100 |
+| 1.000 | 1 | 1.000 | 1.999 | 1.000 |
+| 10.000 | 1 | 10.000 | 19.999 | 10.000 |
+| 100.000 | 1 | 100.000 | 199.999 | 100.000 |
+
+La predicción coincide: la primera operación es O(1); las otras tres son O(n), porque cada venta se visita una vez y `ventaMayorI` añade a lo sumo una comparación por visita. El conteo no incluye costos internos del motor JavaScript; mide las operaciones definidas en este ejercicio.
