@@ -89,9 +89,13 @@ function topProductosPorValor(ventas, k) {
     .map(([producto]) => producto);
 }
 
+function ventasDelDia(ventas, fecha) {
+  return ventas.filter((venta) => venta.fecha === fecha);
+}
+
 module.exports = {
   valorVenta, normalizarCiudad, totalVendido, unidadesVendidas,
   ventaMayor, ticketPromedio, ventasPorCiudad,
   totalVendidoM, unidadesVendidasM, ventasPorCiudadM,
-  totalPorCiudad, unidadesPorProducto, topProductosPorValor,
+  totalPorCiudad, unidadesPorProducto, topProductosPorValor, ventasDelDia,
 };

@@ -77,3 +77,31 @@ Las cinco preguntas para cada función:
 | topProductosPorValor | Ventas | Nada | Venta → valor; entradas → nombres | COP por producto | Producto y orden descendente |
 
 `node src/verificar.js` compara las versiones con ciclos y métodos para 12, 1 y 0 registros. Los nueve pares muestran **OK**. La prueba conserva el orden del arreglo original. La muestra agrupa exactamente cuatro ciudades; Medellín suma 356.000 COP. El top 3 por valor es Huila (294.000), Sierra (225.000) y Prensa francesa (190.000).
+
+## MiniReto 4 · Reporte v0.1 y depuración
+
+El reporte integra resumen general, ciudades, unidades por producto, top 3 por valor y dos cortes diarios. Los montos se muestran con `toLocaleString("es-CO")`.
+
+### Error 1: Bogotá duplicada
+
+| Paso | Registro |
+| --- | --- |
+| Síntoma | Bogotá aparece como dos grupos. |
+| Entrada | Muestra más un registro con ciudad `" Bogotá "`. |
+| Hipótesis | La agrupación usa el texto sin normalizar como clave. |
+| Prueba | `Object.keys(totalPorCiudad(conEspacio)).length` debe ser 4. |
+| Causa | Capitalización o espacios distintos producen claves distintas. |
+| Corrección | `normalizarCiudad` aplica `trim().toLocaleLowerCase("es-CO")` antes de agrupar. La prueba obtiene cuatro ciudades y Bogotá suma 360.000 COP. |
+
+### Error 2: ticket NaN en día vacío
+
+| Paso | Registro |
+| --- | --- |
+| Síntoma | Ticket promedio `NaN` al filtrar un día sin ventas. |
+| Entrada | `ventasDelDia(ventas, "2026-09-30")` devuelve `[]`. |
+| Hipótesis | Una versión preliminar divide el total entre cero registros. |
+| Prueba | `ticketPromedio([])` debe devolver 0. |
+| Causa | `0 / 0` produce `NaN` en JavaScript. |
+| Corrección | La función comprueba el contador de compras válidas antes de dividir. El reporte imprime «Sin ventas · $0». |
+
+Prueba: `node --test tests/analitica.test.js` y `node src/reporte.js`. El reporte no contiene `NaN`, `undefined` ni grupos duplicados.

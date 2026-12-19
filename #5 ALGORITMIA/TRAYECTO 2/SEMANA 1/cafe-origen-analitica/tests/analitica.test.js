@@ -39,3 +39,13 @@ test("métodos, agrupación y ranking sin mutación", () => {
   assert.equal(JSON.stringify(ventas), antes);
   assert.deepEqual(a.topProductosPorValor([], 3), []);
 });
+
+test("errores reportados: ciudad duplicada y día sin ventas", () => {
+  const conEspacio = [...ventas, { ...ventas[0], id: 13, ciudad: " Bogotá " }];
+  assert.equal(Object.keys(a.totalPorCiudad(conEspacio)).length, 4);
+  assert.equal(a.totalPorCiudad(conEspacio).bogotá, 360000);
+  const sinVentas = a.ventasDelDia(ventas, "2026-09-30");
+  assert.deepEqual(sinVentas, []);
+  assert.equal(a.ticketPromedio(sinVentas), 0);
+  assert.equal(a.totalVendido(sinVentas), 0);
+});
