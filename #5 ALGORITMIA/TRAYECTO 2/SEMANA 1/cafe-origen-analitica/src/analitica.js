@@ -47,7 +47,51 @@ function ventasPorCiudad(ventas, ciudad) {
   return total;
 }
 
+function totalVendidoM(ventas) {
+  return ventas.map(valorVenta).reduce((total, valor) => total + valor, 0);
+}
+
+function unidadesVendidasM(ventas) {
+  return ventas.reduce((unidades, venta) => unidades + venta.cantidad, 0);
+}
+
+function ventasPorCiudadM(ventas, ciudad) {
+  const buscada = normalizarCiudad(ciudad);
+  return ventas
+    .filter((venta) => normalizarCiudad(venta.ciudad) === buscada)
+    .map(valorVenta)
+    .reduce((total, valor) => total + valor, 0);
+}
+
+function totalPorCiudad(ventas) {
+  return ventas.reduce((totales, venta) => {
+    const ciudad = normalizarCiudad(venta.ciudad);
+    totales[ciudad] = (totales[ciudad] || 0) + valorVenta(venta);
+    return totales;
+  }, {});
+}
+
+function unidadesPorProducto(ventas) {
+  return ventas.reduce((unidades, venta) => {
+    unidades[venta.producto] = (unidades[venta.producto] || 0) + venta.cantidad;
+    return unidades;
+  }, {});
+}
+
+function topProductosPorValor(ventas, k) {
+  const totales = ventas.reduce((porProducto, venta) => {
+    porProducto[venta.producto] = (porProducto[venta.producto] || 0) + valorVenta(venta);
+    return porProducto;
+  }, {});
+  return [...Object.entries(totales)]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"))
+    .slice(0, Math.max(0, k))
+    .map(([producto]) => producto);
+}
+
 module.exports = {
   valorVenta, normalizarCiudad, totalVendido, unidadesVendidas,
   ventaMayor, ticketPromedio, ventasPorCiudad,
+  totalVendidoM, unidadesVendidasM, ventasPorCiudadM,
+  totalPorCiudad, unidadesPorProducto, topProductosPorValor,
 };

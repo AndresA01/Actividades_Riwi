@@ -62,3 +62,18 @@ Traza de Medellín, incluidos los nombres con distinta capitalización: ventas 1
 ### Pruebas y vacíos
 
 Se ejecutó `node --test tests/analitica.test.js` con el arreglo completo, uno de un elemento y uno vacío. Con el vacío, total, unidades, ticket y ciudad devuelven 0; ventaMayor devuelve null. El ticket de la muestra es 985.000 / 11 = 89.545,45 COP. Ningún resultado es NaN.
+
+## MiniReto 3 · Métodos, agrupaciones y ranking
+
+Las cinco preguntas para cada función:
+
+| Función | ¿Qué recorro? | ¿Qué filtro? | ¿Qué transformo? | ¿Qué acumulo? | ¿Cómo agrupo? |
+| --- | --- | --- | --- | --- | --- |
+| totalVendidoM | Ventas | Nada | Venta → cantidad × precio | Suma en COP | No aplica |
+| unidadesVendidasM | Ventas | Nada | Toma cantidad | Suma de unidades | No aplica |
+| ventasPorCiudadM | Ventas | Ciudad normalizada igual a la buscada | Venta → valor en COP | Suma en COP | Una ciudad |
+| totalPorCiudad | Ventas | Nada | Ciudad a minúsculas y sin espacios exteriores | COP por clave | Ciudad normalizada |
+| unidadesPorProducto | Ventas | Nada | Toma producto y cantidad | Unidades por clave | Producto |
+| topProductosPorValor | Ventas | Nada | Venta → valor; entradas → nombres | COP por producto | Producto y orden descendente |
+
+`node src/verificar.js` compara las versiones con ciclos y métodos para 12, 1 y 0 registros. Los nueve pares muestran **OK**. La prueba conserva el orden del arreglo original. La muestra agrupa exactamente cuatro ciudades; Medellín suma 356.000 COP. El top 3 por valor es Huila (294.000), Sierra (225.000) y Prensa francesa (190.000).

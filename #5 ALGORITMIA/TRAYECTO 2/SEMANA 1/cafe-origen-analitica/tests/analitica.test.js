@@ -23,3 +23,19 @@ test("un registro y arreglo vacío", () => {
   assert.equal(a.ticketPromedio([]), 0);
   assert.equal(a.ventasPorCiudad([], "Bogotá"), 0);
 });
+
+test("métodos, agrupación y ranking sin mutación", () => {
+  const antes = JSON.stringify(ventas);
+  assert.equal(a.totalVendidoM(ventas), a.totalVendido(ventas));
+  assert.equal(a.unidadesVendidasM(ventas), a.unidadesVendidas(ventas));
+  assert.equal(a.ventasPorCiudadM(ventas, " Medellín "), 356000);
+  assert.deepEqual(a.totalPorCiudad(ventas), {
+    medellín: 356000, bogotá: 276000, cali: 185000, pereira: 168000,
+  });
+  assert.equal(a.unidadesPorProducto(ventas)["Origen Huila 500 g"], 7);
+  assert.deepEqual(a.topProductosPorValor(ventas, 3), [
+    "Origen Huila 500 g", "Origen Sierra 500 g", "Prensa francesa",
+  ]);
+  assert.equal(JSON.stringify(ventas), antes);
+  assert.deepEqual(a.topProductosPorValor([], 3), []);
+});
