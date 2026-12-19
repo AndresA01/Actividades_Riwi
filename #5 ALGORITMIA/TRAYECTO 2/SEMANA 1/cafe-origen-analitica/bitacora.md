@@ -199,3 +199,13 @@ Las soluciones nuevas son O(n) en tiempo y O(u) en memoria, donde `u` es el núm
 | 100.000 | 40,8 s en medición previa | 13,5 ms | 13,9 ms |
 
 Los tiempos individuales tienen ruido de calentamiento y carga, pero el crecimiento de Set y Map sigue el orden lineal; ambos cumplieron el límite de un segundo a 100.000. La versión original ya había tardado 40,8 s con 100.000 ventas y no se repitió aquí.
+
+## MiniReto 10 · Complementos y frecuencias
+
+El catálogo de ocho productos está en `src/catalogo.js`. `comboRegaloBruta` prueba pares en O(p²); `comboRegalo` guarda precios vistos en un Map y resuelve en O(p) tiempo y O(p) memoria. Cada producto solo puede combinarse con uno anterior, así que nunca se combina consigo mismo.
+
+Traza para 87.000 COP: Nariño 26.000 necesita 61.000 (no visto); Huila 42.000 necesita 45.000 (no visto); Sierra 45.000 necesita 42.000 (sí visto: Huila). Devuelve Huila y Sierra. Para 61.000 devuelve Nariño y Taza de cerámica; para 1 devuelve null.
+
+`productoEstrellaPorCiudad` usa un Map de productos por cada ciudad normalizada. Cada registro suma una aparición, incluso el de cantidad cero, porque aquí se pide frecuencia de registros, no unidades. En empate gana el producto que apareció primero en esa ciudad; por eso Cali devuelve «Prensa francesa». Tiempo O(n + c·p), acotado por las claves creadas O(n), y memoria O(n) en el peor caso. Con el catálogo fijo es O(n).
+
+`primerClienteUnico` usa dos recorridos y un Map: uno cuenta y otro busca el primer cliente con conteo 1. Devuelve C04 con la muestra, o null si no existe. Tiempo O(n), memoria O(u). Las pruebas cubren vacíos y ausencia de combinación.
