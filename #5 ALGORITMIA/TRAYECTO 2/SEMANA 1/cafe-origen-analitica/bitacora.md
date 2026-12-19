@@ -209,3 +209,19 @@ Traza para 87.000 COP: Nariño 26.000 necesita 61.000 (no visto); Huila 42.000 n
 `productoEstrellaPorCiudad` usa un Map de productos por cada ciudad normalizada. Cada registro suma una aparición, incluso el de cantidad cero, porque aquí se pide frecuencia de registros, no unidades. En empate gana el producto que apareció primero en esa ciudad; por eso Cali devuelve «Prensa francesa». Tiempo O(n + c·p), acotado por las claves creadas O(n), y memoria O(n) en el peor caso. Con el catálogo fijo es O(n).
 
 `primerClienteUnico` usa dos recorridos y un Map: uno cuenta y otro busca el primer cliente con conteo 1. Devuelve C04 con la muestra, o null si no existe. Tiempo O(n), memoria O(u). Las pruebas cubren vacíos y ausencia de combinación.
+
+## MiniReto 11 · Ventana y dos punteros
+
+Los totales diarios de septiembre se conservan en miles de COP en `src/diarias.js`. `mejorSemanaBruta` vuelve a sumar cada bloque: O(n·k) tiempo y O(1) memoria. `mejorSemana` suma la primera ventana y luego resta el día que sale y añade el que entra: O(n) tiempo y O(1) memoria.
+
+Primeras tres ventanas, k=7:
+
+| Días | Cálculo | Total (miles de COP) |
+| --- | --- | ---: |
+| 1–7 | 320+410+280+390+510+620+700 | 3.230 |
+| 2–8 | 3.230−320+300 | 3.210 |
+| 3–9 | 3.210−410+290 | 3.090 |
+
+La mejor semana de septiembre inicia el **día 24** y suma **3.670 miles de COP**. Con 100.000 días generados al azar, las dos versiones devolvieron el mismo día de inicio y total. En esta ejecución de `node src/compararVentanas.js`, la versión bruta tardó 1,85 ms y la ventana 0,61 ms; con k fijo en 7 ambas son lineales, pero la ventana evita volver a sumar seis días por cada posición. Un empate conserva la primera ventana. Si k excede la longitud o no es positivo, devuelve null.
+
+`parMasCercano` copia y ordena los precios: O(p log p) tiempo y O(p) memoria; el recorrido con dos punteros es O(p). Traza para 100.000 COP, precios en miles: 18+120=138 (bajar derecha); 18+95=113 (bajar derecha); 18+79=97 (guardar, subir izquierda); 26+79=105 (bajar derecha); 26+45=71 (subir izquierda); 35+45=80 (subir); 42+45=87 (subir, fin). Mejor: Filtros y Huila 1 kg, 97.000. Para 140.000 existe un par exacto de 140.000; para 40.000 devuelve null.
