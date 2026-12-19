@@ -15,6 +15,8 @@ Documentar y organizar las actividades realizadas, los procesos de análisis, la
 | `WEB CON IA/` | Prototipo web funcional (MVP) para la gestión de inventario y preventa textil de **Divina Providencia**. Está orientado al control de bodega y a la preventa en ruta. |
 | `TRAYECTO 2/SEMANA 1/` | Maqueta navegable del asistente de conocimiento para la Semana 1 de IA del Trayecto 2, con cuatro estados, flujo, fuente, aviso de límites y salida hacia un coach. |
 | `TRAYECTO 2/SEMANA 2/` | Lista de decisiones responsables para el mismo asistente, con una demostración local y pruebas de privacidad, sesgo y alto impacto. |
+| `TRAYECTO 2/SEMANA 3/` | Casos de prueba y comparación de modelos gratuitos para elegir el modelo del chatbot. |
+| `TRAYECTO 2/README.md` | Índice de la entrega única, ZIP completo y enlaces del chatbot publicado. |
 
 ## 🧩 Actividades del repositorio
 
@@ -62,6 +64,12 @@ Documentar y organizar las actividades realizadas, los procesos de análisis, la
 **Propósito:** convertir los riesgos de datos privados, respuestas sesgadas y recomendaciones de alto impacto en decisiones observables del asistente del clan.
 
 **Evidencia:** `TRAYECTO 2/SEMANA 2/DECISIONES.md` contiene la lista exigida por Moodle. La carpeta incluye una demostración local y pruebas para revisar cada regla.
+
+### 6. IA · Trayecto 2 · Semana 3 y entrega única
+
+**Propósito:** comparar modelos gratuitos disponibles en OpenRouter, elegir uno con pruebas observadas y publicar el asistente del clan en Lovable. La carpeta `TRAYECTO 2/` reúne las tres semanas y el ZIP completo para Moodle.
+
+**Evidencia:** [Índice de la entrega](TRAYECTO%202/README.md), [comparación de modelos](TRAYECTO%202/SEMANA%203/COMPARACION.md) y [conexión con OpenRouter](TRAYECTO%202/LOVABLE_CONEXION.md). El [chatbot público](https://asistente-del-clan-riwi.lovable.app/) se puede probar sin registro.
 
 ## 🚀 Enlaces de interés
 
